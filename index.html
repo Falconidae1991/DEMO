@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html data-init="no-js">
+<html lang="zh-Hant-TW" data-init="no-js">
 <head>
 <meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
 <title>《預見黑暗啟蒙：夢懸於地平線上空》試寫 demo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <!--
@@ -102,20 +103,192 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 	</div>
 	<!-- UUID://04592CE2-A73C-4B72-B607-7A72C04E8759// --><tw-storydata name="《預見黑暗啟蒙：夢懸於地平線上空》試寫 demo" startnode="1" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="04592CE2-A73C-4B72-B607-7A72C04E8759" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">#ui-bar{display:none}
 html,body{background:#f7f5ef !important;color:#1a1a1a !important}
-#story{margin-left:0 !important}
+html[data-tags~="card"],html[data-tags~="card"] body{background:#f0ede3 !important}
 #passages{max-width:40em;margin:0 auto}
-#story{margin-left:0;max-width:40em;margin:0 auto;padding:2em 1.2em}
-.passage{font-family:"DFKai-SB","BiauKai","Noto Serif CJK TC","Noto Serif TC",serif;font-size:1.15em;line-height:1.9}
+#story{max-width:40em;margin:0 auto !important;padding:2em 1.2em}
+@media (max-width:480px){#story{padding:1.6em 1.1em}}
+.passage{font-family:"DFKai-SB","BiauKai","Noto Serif CJK TC","Noto Serif TC",serif;font-size:1.15em;line-height:1.9;overflow-wrap:anywhere}
 .passage p{margin:0 0 .4em 0;text-indent:2em}
 .passage p.bgm,.passage p.branch,.passage p.cover,.passage p.cardtitle{text-indent:0}
 .passage p.bgm{color:#555;font-size:.9em;margin:1.2em 0}
 .passage p.branch{margin:1.6em 0;text-align:right}
 .passage p.cover{text-align:center;margin:3em 0 .5em}
-.passage p.cardtitle{font-weight:bold;color:#555;margin-bottom:1em}
+.passage p.cover.how{margin:1.2em 0 .5em;font-size:.85em;color:#555}
 .passage a{color:#1d4ed8;text-decoration:none;border-bottom:1px solid #93c5fd}
-.passage a:hover{background:#dbeafe}</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.passages.nobr = true;
-Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" tags="" position="100,100" size="100,100">&lt;p class=&quot;cover&quot;&gt;第二章第四節・無滾線&lt;/p&gt;
+.passage a:hover{background:#dbeafe}
+.passage a.link-visited{color:#5b3f9e;border-bottom-color:#b9a8e0}
+.passage a:focus-visible,.passage button:focus-visible,.passage [role="button"]:focus-visible,.passage summary:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+
+/* 就地展開、輪替、返回：長得和連結一樣 */
+.passage button{all:unset;text-indent:0}
+.passage button,.passage [role="button"]{box-sizing:border-box;color:#1d4ed8;cursor:pointer;border-bottom:1px dotted #1d4ed8}
+.passage [hidden]{display:none !important}
+.passage button:hover,.passage [role="button"]:hover{background:#dbeafe}
+.passage .unf::after{content:"＋";font-size:.72em;vertical-align:.18em;margin-left:.1em}
+.passage .unf[aria-expanded="true"]::after,.passage .unf-c::after{content:"－";font-size:.72em;vertical-align:.18em}
+.passage .unf-c[role="button"]{border-bottom:0;padding:0 .25em}
+.passage .unf-x{background:#ece7d6;box-shadow:0 0 0 .12em #ece7d6}
+html[data-tags~="card"] .passage .unf-x{background:#e4dfcd;box-shadow:0 0 0 .12em #e4dfcd}
+.passage .cyc::after{content:"⇄";font-size:.68em;vertical-align:.2em;margin-left:.1em}
+.passage .came{background:#fde68a}
+
+/* 考察卡 */
+.passage p.nav{text-indent:0;font-size:.92em;margin:0 0 1.8em}
+.passage p.nav.end{margin:2.6em 0 0;text-align:right}
+.passage p.nav button+button{margin-left:1.4em}
+.passage p.nav button{border-bottom:1px solid #93c5fd}
+.passage p.klabel{text-indent:0;font-size:.85em;color:#665f4f;margin:0}
+.passage h2{font-size:1.3em;line-height:1.5;margin:0 0 1em;font-weight:bold}
+.passage details{margin:1em 0;border-left:2px solid #cfc8b4;padding:0 0 0 .9em}
+.passage summary{cursor:pointer;color:#1d4ed8;list-style:none}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary::before{content:"＋ ";font-size:.8em}
+.passage details[open]>summary::before{content:"－ "}
+.passage details>p{font-size:.95em}
+.passage details>summary+*{margin-top:.5em}
+.passage p.bib{text-indent:0;margin-bottom:.7em}
+.passage blockquote.say{margin:1.8em 0;padding:0 1.2em;color:#3a362c}
+.passage blockquote.say p{text-indent:0}
+.passage blockquote.say p.src{font-size:.88em;color:#665f4f;text-align:right}
+.passage blockquote.epi{margin:0 0 2em}
+.passage figure{margin:1.2em 0}
+.passage figure img{display:block;width:100%;height:auto}
+.passage a.pic{display:block;border:0}
+.passage a.pic::after,.passage a.yt.link-external::after{display:none}
+.passage figcaption{font-size:.82em;color:#665f4f;line-height:1.6;margin-top:.35em}
+.passage a.yt{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#111;border:0}
+.passage a.yt img{width:100%;height:100%;object-fit:cover}
+.passage a.yt::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:3.6em;height:2.5em;transform:translate(-50%,-50%);border-radius:.6em;background:rgba(0,0,0,.72)}
+.passage a.yt i{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-38%,-50%);border-style:solid;border-width:.65em 0 .65em 1.1em;border-color:transparent transparent transparent #fff}
+.passage iframe.ytf{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+.passage .law{margin:1.4em 0;padding:1em 1.1em;border-top:1px solid #b9b19a;border-bottom:1px solid #b9b19a}
+.passage .law p{text-indent:0;margin-bottom:.5em}
+.passage .law p.lawt{text-align:center;font-weight:bold;margin-bottom:1em}
+.passage .law p.art{margin-top:1em}
+.passage .law p.sub,.passage .law p.note{padding-left:2em}
+.passage .law p.it{padding-left:4em;text-indent:-2em}
+.passage .law p.note{color:#665f4f;font-size:.92em}
+.passage .law p.why{margin-top:1.4em}
+.passage .cal{margin:1.4em 0 0;padding:.9em 1.1em;border-top:1px solid #b9b19a;border-bottom:1px solid #b9b19a;font-size:.95em}
+.passage .cal p.calt{text-indent:0;color:#665f4f;font-size:.92em}
+
+/* 夢 */
+.passage p[data-beat]{margin-top:2em}
+.passage p.coda{text-indent:0;margin-bottom:.8em}
+.passage p.coda.st{color:#6b6558}
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.passages.nobr = true;
+Config.history.controls = false;
+Config.addVisitedLinkClass = true;
+
+/* 考察卡：返回時停在原來那個字；手機的返回鍵也走同一條路 */
+(function () {
+  var MAIN = ['入口', '一', '二', '三', '四', '五', '六'];
+  var trail = {}, opened = {}, moving = false, first = true, canPush = true;
+  var doc = jQuery(document);
+  function isMain(t) { return MAIN.indexOf(t) > -1; }
+  try { var kept = JSON.parse(sessionStorage.getItem('dixian-trail') || '{}'); trail = kept.t || {}; opened = kept.o || {}; } catch (e) {}
+  function keep() { try { sessionStorage.setItem('dixian-trail', JSON.stringify({ t: trail, o: opened })); } catch (e) {} }
+
+  function mark(ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-passage]');
+    if (a) { trail[State.activeIndex] = a.id || '#end'; keep(); }
+  }
+  document.addEventListener('click', mark, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') mark(ev); }, true);
+
+  function toMain() {
+    for (var i = 1; i < State.length; i++) if (isMain(State.peek(i).title)) return i;
+    return 0;
+  }
+  function goBack(n) {
+    if (n < 1 || n >= State.length) { Engine.play('二'); return; }
+    if (canPush) history.go(-n); else { moving = true; Engine.go(-n); }
+  }
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  window.addEventListener('popstate', function (ev) {
+    var at = ev.state && ev.state.at;
+    if (typeof at !== 'number') return;
+    var d = at - State.activeIndex;
+    if (d) { moving = true; if (!Engine.go(d)) moving = false; }
+  });
+
+  function setStretch(s, on) {
+    var b = s.querySelector('.unf');
+    s.querySelector('.unf-x').hidden = !on;
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!b.classList.contains('in')) b.hidden = on;
+    opened[s.id] = on; keep();
+  }
+  doc.on('click', '.unf', function () { var s = this.closest('.stretch'); setStretch(s, s.querySelector('.unf-x').hidden); });
+  doc.on('click', '.unf-c', function () { var s = this.closest('.stretch'); setStretch(s, false); s.querySelector('.unf').focus(); });
+  document.addEventListener('toggle', function (ev) { if (ev.target.tagName === 'DETAILS' && ev.target.id) { opened[ev.target.id] = ev.target.open; keep(); } }, true);
+
+  doc.on('keydown', '[role="button"]', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); } });
+  doc.on('click', '.cyc', function () {
+    var o = this.getAttribute('data-o').split('|');
+    this.textContent = o[(o.indexOf(this.textContent) + 1) % o.length];
+  });
+  doc.on('click', 'a.yt', function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    var f = document.createElement('iframe');
+    f.className = 'ytf';
+    f.title = this.getAttribute('aria-label');
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + this.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    this.parentNode.replaceChild(f, this);
+  });
+
+  function bar(cls, n) {
+    var p = document.createElement('p');
+    p.className = 'nav ' + cls;
+    function add(text, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = text;
+      b.addEventListener('click', function () { goBack(k); });
+      p.appendChild(b);
+    }
+    add('‹ 返回', 1);
+    if (n > 1) add('回到正文', n);
+    return p;
+  }
+  doc.on(':passagerender', function (ev) {
+    var c = ev.content, tags = Story.get(State.passage).tags;
+    c.querySelectorAll('.stretch').forEach(function (s) { setStretch(s, !!opened[s.id]); });
+    c.querySelectorAll('details[id]').forEach(function (d) { d.open = !!opened[d.id]; });
+    if (tags.indexOf('card') < 0) return;
+    var n = toMain();
+    c.insertBefore(bar('top', n), c.firstChild);
+    if (tags.indexOf('dream') < 0) c.appendChild(bar('end', n));
+  });
+
+  function restore(id) {
+    if (id === '#end') { window.scrollTo(0, document.documentElement.scrollHeight); return; }
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    for (var p = el.parentElement; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      if (p.classList.contains('unf-x')) setStretch(p.closest('.stretch'), true);
+    }
+    el.scrollIntoView({ block: 'center' });
+    el.classList.add('came');
+    setTimeout(function () { el.classList.remove('came'); }, 1500);
+  }
+  doc.on(':passageend', function () {
+    var at = State.activeIndex;
+    try {
+      if (first) history.replaceState({ at: at }, '');
+      else if (!moving) history.pushState({ at: at }, '');
+    } catch (e) { canPush = false; }
+    if (moving) restore(trail[at]);
+    first = false; moving = false;
+  });
+})();
+</script><tw-passagedata pid="1" name="入口" tags="" position="100,100" size="100,100">&lt;p class=&quot;cover&quot;&gt;第二章第四節・無滾線&lt;/p&gt;
 &lt;p class=&quot;cover&quot;&gt;線性試寫的同一段文字，切成可隨時進出的小節。&lt;/p&gt;
+&lt;p class=&quot;cover how&quot;&gt;藍字可以點：帶＋的在原處展開，其餘翻到另一張卡，按「返回」回到原來那一段。&lt;/p&gt;
 &lt;p class=&quot;branch&quot;&gt;[[開始閱讀|一]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="2" name="一" tags="" position="225,100" size="100,100">&lt;p&gt;無滾閉著雙眼。黑暗是他唯一所見的東西。&lt;/p&gt;
 &lt;p&gt;「嗚呃……」尖銳的粗糙感磨痛了臉，無滾呻吟著撐開眼皮。小徑上的碎石出現在面前。&lt;/p&gt;
 &lt;p&gt;為了躲避那具黑影撲來時的強烈氣流，地面剛用超乎預期的速度朝他撞來。&lt;/p&gt;
@@ -136,14 +309,14 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「等等，認真？」西施惠的手撥開衣襬摸向腰際。鍍黑的刀身仍然警戒地指向對方，靠著夜間的樹影隱藏殺意。&lt;/p&gt;
 &lt;p&gt;不是只有咬人的刀才能提供保護，他抽出口袋裡的另一項工具。&lt;/p&gt;
 &lt;p&gt;手電筒的光束直直射出，往樹梢照去。對方的翅肢本能性地縮了一下，但維持在不遮擋住光線的位置。臉孔在兩人的視線下不存在隱藏。&lt;/p&gt;
-&lt;p class="branch"&gt;[[繼續|二]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="3" name="二" tags="" position="350,100" size="100,100">&lt;p class="bgm"&gt;♪ BGM：&lt;a href="https://youtube.com/playlist?list=PLTLXK1xvFcuBee0PXCftVD3vYJSuQUAaZ" target="_blank" rel="noopener"&gt;Makeba—by Jain&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[繼續|二]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="3" name="二" tags="" position="350,100" size="100,100">&lt;p class=&quot;bgm&quot;&gt;♪ BGM：&lt;a href=&quot;https://youtube.com/playlist?list=PLTLXK1xvFcuBee0PXCftVD3vYJSuQUAaZ&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Makeba—by Jain&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;無滾再次眨了眨眼，望向那張被光刺得微微顰起的臉。漏風的氣球從腦中的杏仁核被放出，在頭殼間橫飛。前額葉皮質尚在嘗試接手思考與組織語言的工作。&lt;/p&gt;
 &lt;p&gt;「莫娜！」結果是西施惠率先喊了出來。&lt;/p&gt;
 &lt;p&gt;格林斯柴爾德的富家女掛在樹上的苦笑，但似乎心情不錯。&lt;/p&gt;
 &lt;p&gt;「瞧把你們倆嚇的。我個臭直女打擾到男孩的兒房獨處了？」&lt;/p&gt;
 &lt;p&gt;「呼……漢盾-璦理小姐。」無滾鎮定得體地叫出對方的社會名，不讓圓睜的眼睛暴露訝異。他調整重心，讓跌坐的身子舒坦些。「沒想到是家族的新秀外交官來接我們了。」&lt;/p&gt;
 &lt;p&gt;莫娜在樹上挺了半圈，配合騰空時翅肢的動作，用體操選手般的靈活落在兩人面前。&lt;/p&gt;
-&lt;p&gt;「請稱呼在下⸺莫娜就好。」她順著落地的慣性，手高高擺起，故作誇張地朝無滾鞠了一躬。「至於外交官身分嘛，有一半成分都是掩護用的，拿來當頭銜怪不舒服的，省了唄！」&lt;/p&gt;
+&lt;p&gt;「請稱呼在下⸺莫娜就好。」她順著落地的慣性，手高高擺起，故作誇張地朝無滾鞠了一躬。「至於&lt;a data-passage=&quot;代理人&quot; id=&quot;a-factor&quot;&gt;外交官身分&lt;/a&gt;嘛，有一半成分都是掩護用的，拿來當頭銜怪不舒服的，省了唄！」&lt;/p&gt;
 &lt;p&gt;「好咧，好咧，一切都聽大小姐的。」無滾雙手半舉。遇上這位對手，他才是真正得投降的人。&lt;/p&gt;
 &lt;p&gt;「你也不會習慣我叫你汝-諧的對吧？無滾，嫁入我們家是一回事，但你我間不至於用規矩藏住什麼吧？」那副爽朗的笑顏與其說是沒有架子，「不容質疑」恐怕更符合年輕新郎的感受，神經也自發地被說服，鬆弛下來。&lt;/p&gt;
 &lt;p&gt;「噗嗤，口齒還是一樣伶俐。」無滾原先遲疑的嘴角伸展出與來者相同的曲線。「不過剛才還真是讓人挺緊張的。」&lt;/p&gt;
@@ -163,7 +336,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;聽到一切安全的匯報，西施惠的眼角稍稍舒展。但緊接著又開始在對方修長的盤領和袖襬間翻找，想要確認衣服的損壞程度。&lt;/p&gt;
 &lt;p&gt;「咿嘻嘻！好了啦！」見西施惠又開始動手動腳，莫娜趕忙一邊扭動閃躲，一邊試圖收拾玩笑。「我鬧你的，鬧你的！我的衣服也沒事啦。咿嘻，好癢！」&lt;/p&gt;
 &lt;p&gt;西施惠眉間的擔憂平緩下來，只要他在意的人們還好好的，一切都不是問題。他也不會有問題。&lt;/p&gt;
-&lt;p&gt;兩人轉而開始合力幫忙今晚第二次摔倒在地的新郎。拍掉塵土與草葉，撫平亂成一團的衣著，重新給類恐龍祖先遺留下來的趾行雙足套上踮弓涼鞋。&lt;/p&gt;
+&lt;p&gt;兩人轉而開始合力幫忙今晚第二次摔倒在地的新郎。拍掉塵土與草葉，撫平亂成一團的衣著，重新給類恐龍祖先遺留下來的趾行雙足套上&lt;a data-passage=&quot;考察20&quot; id=&quot;a-k20&quot;&gt;踮弓涼鞋&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;「謝了。」無滾說道，一邊擺動腳踝、檢查足背和踝上繫緊的繩結。&lt;/p&gt;
 &lt;p&gt;「沒這回事，咱們還待老家的時候就在互相扯後腿了。」莫娜別有深意地眨了眨眼。「以後自然也一樣。剛才真不好意思。」&lt;/p&gt;
 &lt;p&gt;西施惠把重新穿上鞋的無滾扶起來。然後才終於回到那個準備被派去二度蜜月的狀態。他轉頭看向莫娜。&lt;/p&gt;
@@ -175,7 +348,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「然後當有人告訴我四處都找不到新郎時⸺想不到吧？正巧就被我瞅見會場外有燈光從林子裡噴出來。大晚上的，想不注意到都難。」莫娜故意不等西施惠回話，一口氣都不斷地把自己的尋夫之旅抖了下去。「我也猜不到是誰的燈火紀律出了問題，但先皇老祖才曉得那是不是求救信號或代表什麼意思，你也知道這種聚集一堆人物的場合很容易成為發動襲擊的時機。本來我還想著找位『熟識又可靠』的專業幫手，結果晃了半天，連你的尾巴毛都沒見到影子。」&lt;/p&gt;
 &lt;p&gt;無滾沒空仔細去察看西施惠的反應。他摀住嘴，忍俊著不發出聲。&lt;/p&gt;
 &lt;p&gt;「這下可問題大了，害得我差點就要抓一批護衛出來找人了！但她們突然一副有更重要的事忙不開的樣子，好罷，本小姐也不打算浪費時間，就隨便讓她們繳了把還稱手的槍和手機台，親自出馬啦。」&lt;/p&gt;
-&lt;p&gt;莫娜三兩步跳到兩人面前，轉了個身撥開正裝的斗篷袖下襬，剛好可以看見從腋邊袖口穿出來、連接發話器和耳機的通訊器線材，以及掛在腰間的騎槍化個人防衛武器套件⸺即便有其他家族成員出面，無滾也很難想像任何賓客在佩戴這種東西後，還可以被允許繼續在會場裡暢行無阻。&lt;/p&gt;
+&lt;p&gt;莫娜三兩步跳到兩人面前，轉了個身撥開正裝的斗篷袖下襬，剛好可以看見從腋邊袖口穿出來、連接發話器和耳機的通訊器線材，以及掛在腰間的&lt;span class=&quot;stretch&quot; id=&quot;s-gun&quot;&gt;&lt;span role=&quot;button&quot; tabindex=&quot;0&quot; class=&quot;unf&quot;&gt;騎槍化個人防衛武器套件&lt;/span&gt;&lt;span class=&quot;unf-x&quot; hidden&gt;&lt;a data-passage=&quot;考察21&quot; id=&quot;a-k21&quot;&gt;騎槍化個人防衛武器套件&lt;/a&gt;⸺&lt;a data-passage=&quot;齊格-騷工業&quot; id=&quot;k4&quot;&gt;齊格-騷工業（Zig-Zaor Industrie）&lt;/a&gt;出品，使用PDW專門化的高初速小口徑彈藥，上面裝附有第三方通用的槍燈、光學瞄具、微型槍口制退器，中段插著備用長彈匣提供相當於前握把的穩定功能，底端則是可自動彈出定位的緊湊槍托；雖說最遠有效距離只在兩百肘之間徘徊，但也可謂配備周全，在對的人手裡便能發揮登對的效果&lt;span role=&quot;button&quot; tabindex=&quot;0&quot; class=&quot;unf-c&quot; aria-label=&quot;收起&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;⸺即便有其他家族成員出面，無滾也很難想像任何賓客在佩戴這種東西後，還可以被允許繼續在會場裡暢行無阻。&lt;/p&gt;
 &lt;p&gt;終於，莫娜吐出一口氣來，替這回合的騎乘壓制攻擊來個收尾：「咿嘁，一個都已婚好幾年了，一個終於要出嫁了，你倆公爹什麼時候才能讓我省點心呀？就憑這副撒潑的野德性。」&lt;/p&gt;
 &lt;p&gt;「噗哈哈哈！」無滾失聲噴笑，衝著西施惠的背胛反手捶了下。「說你呢！」&lt;/p&gt;
 &lt;p&gt;「走你！回去地上爬吧臭蜥蜴！她說的也是你。」&lt;/p&gt;
@@ -197,7 +370,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;無滾莞爾一笑。&lt;/p&gt;
 &lt;p&gt;嘛，反正結果也不壞。多年的經驗證明，街上來的叛逆小子跟權貴秀女也能合作愉快。&lt;/p&gt;
 &lt;p&gt;無滾抖起一身黑鱗，拔腿向青色男子與墨綠女子奔去，懸在翅肢上的緹花織帶讓晚風飄盪著酒紅色。&lt;/p&gt;
-&lt;p class="branch"&gt;[[繼續|三]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="4" name="三" tags="" position="475,100" size="100,100">&lt;p&gt;夜蟲在今晚振奮地唏鳴。小坡的稜線之上，是月光照射三人的剪影，明亮的雙月讓他們影子的步伐交會在一起，好似除了身高，一切並未有所不同。&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[繼續|三]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="4" name="三" tags="" position="475,100" size="100,100">&lt;p&gt;夜蟲在今晚振奮地唏鳴。小坡的稜線之上，是月光照射三人的剪影，明亮的雙月讓他們影子的步伐交會在一起，好似除了身高，一切並未有所不同。&lt;/p&gt;
 &lt;p&gt;三人一邊說笑，一邊沿著小徑往回走。隨著與坡底距離縮短，婚禮會場的燈光開始變得清晰，古老建物的輪廓似乎也逐漸能被分辨。月色下，前庭花園裡的燈罩串起一片溫暖的光海，他們還沒法聽見音樂和談笑聲，也無法瞧見賓客的身影在其中移動，但已經能夠想像那裡如同舞蹈編排的精心場面。&lt;/p&gt;
 &lt;p&gt;「呼，我還以為能多逃脫一會兒。」無滾把視線從下方的會場移開，揉了揉後頸。他才剛從那裡甩下完美新郎的面具。「那些人起碼得有些社交辭令以外的實事能聊吧？莫娜妳也就罷了，但娥蘇拉到底是怎麼被這樣包圍著長大的呀？」&lt;/p&gt;
 &lt;p&gt;她沒有評論。可能是也不清楚情況。「認真，等拿到特戰升格和危險任務加給那堆拉哩拉雜的津貼，鐵定要給你補辦一場單身派對。莫娜？」西施惠又自動開啟了伴郎模式，雖然不確定是多正經的那種。「公鷺之夜這個詞對妳來說實在太過時了……不如這樣吧？我們一起去把亞幽也拖來！他肯定知道該用什麼稱呼比較合適。這回他上了太空也逃不掉！」&lt;/p&gt;
@@ -208,7 +381,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「呼這麼剛好，還真有熱線占住她的頻道。」西施惠吹了聲口哨打趣道，但說話時只瞟了無滾一眼，便繼續關注莫娜的狀態。&lt;/p&gt;
 &lt;p&gt;她依然保持著大方與沉著，但每一步都更加謹慎，目光不斷掃視周圍。西施惠則索性直接停下腳步，手扶上腰間等待。&lt;/p&gt;
 &lt;p&gt;不必碰觸到武器，士兵的姿態已經做好準備。&lt;/p&gt;
-&lt;p&gt;莫娜一手抓住發話器，開始對著風的另一端說話：「是，頭條3號在我這裡，正在返回會場，預計到達時間15分鐘，我們會從東北入口2進入庭院……」&lt;/p&gt;
+&lt;p&gt;莫娜一手抓住發話器，開始對著風的另一端說話：「是，頭條3號在我這裡，正在返回會場，預計到達時間&lt;a data-passage=&quot;考察22&quot; id=&quot;a-k22&quot;&gt;15分鐘&lt;/a&gt;，我們會從東北入口2進入庭院……」&lt;/p&gt;
 &lt;p&gt;在聽著莫娜跟通聯方交談的期間，無滾注意到雲層不知何時已經聚集起來，似乎是想駁斥天氣預報無風無雨的單方面樂觀說法。雙月中的其中一個被掩蓋過去，三人投射在小徑上的身影變得不再完全清晰。&lt;/p&gt;
 &lt;p&gt;「什，請重複妳的上一則訊息……否定，我們還有行程要走，不接受沒有受邀的來賓會面……對方堅持？那妳們對職責的堅持又去哪了？……好吧。讓頻道空出來，換我的私人電話，break.……沒有蟲會打擾的那一支。Out.」&lt;/p&gt;
 &lt;p&gt;莫娜嘆了口氣，將指尖從發話器的按鈕上移開。&lt;/p&gt;
@@ -216,8 +389,8 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「我很好。只不過……」莫娜將面孔轉向無滾。「可能得處理不速之客了。」&lt;/p&gt;
 &lt;p&gt;「怎麼說？」無滾回問的語音剛落下，風的方向就變了⸺溫暖的氣流不再從湖面吹向她們，而是從背後的丘陵方向颳來，帶著一種異常乾燥的氣息。莫娜剛才叫不動護衛幫忙，難不成跟現在這事有關？&lt;/p&gt;
 &lt;p&gt;「有名不在邀請名單上的軍官來了，對方指名要找你。」她的眼神有些遲疑，似乎還在斟酌語言用字。「我本來想直接拒絕，但是⸺」&lt;/p&gt;
-&lt;p class="branch"&gt;[[繼續|四]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="5" name="四" tags="" position="600,100" size="100,100">&lt;p&gt;嗡⸺嗡⸺&lt;/p&gt;
-&lt;p class="bgm"&gt;♪ BGM：&lt;a href="https://youtube.com/playlist?list=PLTLXK1xvFcuBee0PXCftVD3vYJSuQUAaZ" target="_blank" rel="noopener"&gt;United States of Eurasia (+Collateral Damage)—by Muse&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[繼續|四]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="5" name="四" tags="" position="600,100" size="100,100">&lt;p&gt;嗡⸺嗡⸺&lt;/p&gt;
+&lt;p class=&quot;bgm&quot;&gt;♪ BGM：&lt;a href=&quot;https://youtube.com/playlist?list=PLTLXK1xvFcuBee0PXCftVD3vYJSuQUAaZ&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;United States of Eurasia (+Collateral Damage)—by Muse&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;一陣機器振動的蜂鳴打斷對話。莫娜取出手機，螢幕照得三人臉上發藍。&lt;/p&gt;
 &lt;p&gt;「總之這不是普通的社交嘗試，你要有些心理準備。」莫娜皺著眉說道。「我開擴音。西施惠你也一起聽，但不要反應太大。」&lt;/p&gt;
 &lt;p&gt;莫娜滑動螢幕，手機內隨即傳來一個清脆悅耳，但平穩到有些不自然的聲線：「漢盾-璦理女士？」&lt;/p&gt;
@@ -240,9 +413,9 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;手機裡的聲音繼續著，但無滾已經聽不太清楚了。就像家鄉每日下工時辰響起的村里廣播，廣播會用老舊又好像被什麼塞住的嗡鳴聲，向鄉親匯報公共工程又延期的事宜。也許話筒的擴音功能在風聲中一點作用都沒有。風掠過無滾的鱗片縫隙，他以為他嗅到了一股熟悉的氣味⸺是塵土、焦木與無法確認的化學燃燒味⸺就像四年前，當他們三人站在家鄉被砲轟後的廢墟中，那種不管幾次回到澡堂都搓洗不掉的氣味。那氣味沾黏在皮膚與齒頰間，回到家時反胃得吃不下晚飯。直到放棄擺脫時，才又在沒人注意時消失。&lt;/p&gt;
 &lt;p&gt;但那是不可能的。無滾提醒自己記得呼吸，唇齒間只有混合著花香、美食與高級香水的氣息。如此現代、如此文明的氣味，豔陽下沾著屍塊的破衣都不能汙染它。他快要吐出來了。&lt;/p&gt;
 &lt;p&gt;無滾壓抑住面部的肌肉。一句話也沒說。&lt;/p&gt;
-&lt;p&gt;用現任皇帝即位後來算的話，現在是璦坡圖14年，這代表已經過去四年了。無滾在心裡默算。地弦星繞著它亙古不變的雙日超過四個週期。四年裡，家鄉的廢墟上野草瘋長又枯萎，碎石縫裡的血跡早被雨水沖刷得不見蹤影，失去作用的地址與路標隨標示字樣風化了。直到他即將加入格林斯柴爾德的今晚，這位准將想起了所謂附帶傷害。&lt;/p&gt;
+&lt;p&gt;用現任皇帝即位後來算的話，現在是璦坡圖14年，這代表已經過去四年了。無滾在心裡默算。地弦星繞著它亙古不變的&lt;a data-passage=&quot;考察・紀年與雙日&quot; id=&quot;a-year&quot;&gt;雙日&lt;/a&gt;超過四個週期。四年裡，家鄉的廢墟上野草瘋長又枯萎，碎石縫裡的血跡早被雨水沖刷得不見蹤影，失去作用的地址與路標隨標示字樣風化了。直到他即將加入格林斯柴爾德的今晚，這位准將想起了所謂附帶傷害。&lt;/p&gt;
 &lt;p&gt;莫娜的手指微微收緊，西施惠的眼神像是盯著腐肉堆裡鑽出蛆蟲。來者聞到的是一個野小子即將掛上高枝後，散發出的血腥味。&lt;/p&gt;
-&lt;p&gt;無滾注意到天空中真的有什麼在盤旋，禿鷲卻沒出現在視野裡。聚集而來的是一種中型掠食性羽獸，牠們在食物鏈中占據自己一個獨到位置。牠們不著痕跡地劃過雲層，偶爾俯衝下來，攻擊逗留在婚宴上方的小型夜禽，那些夜禽本來是為了捕食飛蟲才聚集於此，而飛蟲則是被婚宴的燈光給成群吸引過來的。&lt;/p&gt;
+&lt;p&gt;無滾注意到天空中真的有什麼在盤旋，禿鷲卻沒出現在視野裡。聚集而來的是一種&lt;a data-passage=&quot;考察・羽獸食物鏈&quot; id=&quot;a-food&quot;&gt;中型掠食性羽獸&lt;/a&gt;，牠們在食物鏈中占據自己一個獨到位置。牠們不著痕跡地劃過雲層，偶爾俯衝下來，攻擊逗留在婚宴上方的小型夜禽，那些夜禽本來是為了捕食飛蟲才聚集於此，而飛蟲則是被婚宴的燈光給成群吸引過來的。&lt;/p&gt;
 &lt;p&gt;沉默與踟躕並不因口中呼出的水氣而變得濕潤，乾燥的靜電從話筒滲透到接聽的另一端，禮-倫的不安終於按捺不住。&lt;/p&gt;
 &lt;p&gt;「汝，汝-諧閣下？漢盾-璦理女士？很抱歉，我只是盡可能照著原話……」螢幕的光芒止不住地顫抖，彷彿能透出副侍從長面孔上的閃爍，也映照著莫娜緊繃的神情。&lt;/p&gt;
 &lt;p&gt;西施惠注意到伴侶的變化，伸手從下方輕托住莫娜持著手機的手腕，衝她擠出一抹微笑。&lt;/p&gt;
@@ -259,8 +432,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「我……」無滾還在猶疑時，便看到莫娜已經按下通話靜音鍵。婚宴會場的那一端聽不到她們了，現在只有在小坡上的三人能跟彼此說話。&lt;/p&gt;
 &lt;p&gt;「在你說任何話之前，」莫娜的語氣突然顯得有些疲憊，但口中吐出的一字一句依然堅毅。「請先考慮清楚。你沒有資格再把自己當作無名村莊來的小子了。」&lt;/p&gt;
 &lt;p&gt;是的，莫娜的家人樂意招待莫娜邀請的朋友、為三人準備過夜的房間，但卻不可能容許村民進到宅邸的庭院，再仁慈的心腸都必須設下界線。夜裡砲火轟炸的聲響在遠處迴盪是很容易引起焦慮沒錯，但宅邸內生活的人從來沒想過要急忙躲進地下室。家族的軍隊很清楚重要的資產落在地圖上的哪個座標，知道要如何避開。但對於要投下砲彈與空中支援的任務區域，精準度的問題不會引起太多忌憚，畢竟只要上面願意用後勤強力支持，大片火力覆蓋往往是壓制敵人最保險的做法。&lt;/p&gt;
-&lt;p class="branch"&gt;[[→ 考察23|考察23]]&lt;/p&gt;
-&lt;p&gt;「這是敵人違反了戰爭法的結果，」這是時常收到的解釋。基本上也幾乎是唯一會收到的解釋，「對方故意混在百姓當中，引導我方所下的艱難抉擇無法有效減少附帶傷害。」&lt;/p&gt;
+&lt;p&gt;「這是敵人違反了戰爭法的結果，」這是時常收到的解釋。基本上也幾乎是唯一會收到的解釋，「對方故意混在百姓當中，引導我方所下的艱難抉擇無法有效減少&lt;a data-passage=&quot;考察23&quot; id=&quot;a-k23&quot;&gt;附帶傷害&lt;/a&gt;。」&lt;/p&gt;
 &lt;p&gt;無滾不能確定故鄉是否被戰爭中的任何一方認真地看待為附帶傷害過，或是否有這個資格如此自我描述；他只記得自己與西施惠在早上回到曾經是亞幽一家的住處，和亞幽一起在瓦礫堆裡翻找可能曾經是亞幽的爸爸、亞幽的媽媽、亞幽的孿生姐姐的東西，直到第三次休息後又力竭，然後直到雙手因為割傷與指甲掀斷而染成髒汙的紅黑色。那天的夕陽曬得通紅，而手掌的觸感也早就已經不可靠了，沒人注意到血液是從何時開始滲出，又將沾染到哪裡去。&lt;/p&gt;
 &lt;p&gt;血是生命的元素，同時也作為散播不潔的介質。無滾搓揉手掌，修飾整潔的指尖陷進衣襬裡。&lt;/p&gt;
 &lt;p&gt;「我們終究都得成為格林斯柴爾德。不論是接受與我堂姪的婚姻，或是主動找老丈母提出計策時，你就已經知道了。」莫娜再次出聲提醒。&lt;/p&gt;
@@ -276,7 +448,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「老兄，你讀了這麼多書，認真？」他煩躁地撓了撓後腦，絲毫不在乎纏繞於身的肅殺，「戰爭就是組織度。怎麼做到的不重要，重點是看誰不崩潰。被撞碎的秩序就代表那撥人更接近散沙，就這麼簡單。武器呀、技術什麼的，延伸出來的成果而已。」&lt;/p&gt;
 &lt;p&gt;見無滾的表情還有所遲疑，他接著說：「當有些人在混亂中遵循命令與接戰準則時，也有人忙著挑最軟的那塊蛋糕。蛋糕本能上就好吃嘛，愛吃不吃、吃多少、和誰吃、怎麼吃比較好，與我何干，兩邊對撞過一次就知道了。」&lt;/p&gt;
 &lt;p&gt;無滾點了點頭，但又搖了搖腦袋。&lt;/p&gt;
-&lt;p class="branch"&gt;[[繼續|五]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="6" name="五" tags="" position="725,100" size="100,100">&lt;p&gt;事已至此，他將要成為格林斯柴爾德，哪裡還有什麼不甘願的？&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[繼續|五]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="6" name="五" tags="" position="725,100" size="100,100">&lt;p&gt;事已至此，他將要成為格林斯柴爾德，哪裡還有什麼不甘願的？&lt;/p&gt;
 &lt;p&gt;無滾看向等待回覆的莫娜，又轉頭面向西施惠，那個躲過砲火，而又向著砲火奔去的男性。&lt;/p&gt;
 &lt;p&gt;西施惠在離開故鄉前的體格並不起眼，他純粹靠著一股狠勁。那種在對方決心開打前，已經隨手抄起破碗碎片往對方腋下鑽去的，毫無牴觸感的行事風格。但如今站在面前的卻是另外一種，從「那個單位」的層層選拔中勝出，對科學化訓練方法完全適應的身體，服務於對暴力完成絕對壟斷的安全需求。&lt;/p&gt;
 &lt;p&gt;西施惠的原因早就準備好了，而且只適用於西施惠。無法共享的話，也沒必要開口問了。&lt;/p&gt;
@@ -289,7 +461,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;西施惠的臉不再對著任何人。不論庇佑純真與少年的安伊瑪神過往如何眷顧這位俊俏的青色男子，過往屬於地弦人男性的輕盈、柔軟都已被專業的功能性需求所取代。不發任何一語，他遠離燈光照來的方向，把身子挪到稍隔一段距離的地方，在等待期間向外建立警戒。士兵不總是在開槍，大部分時候是毫無動靜的，行進時軍官與資深士官也常需要討論現場的策略修正，結果出爐前，大家都是這樣做的。&lt;/p&gt;
 &lt;p&gt;翅膜上的肌纖維在夜風中繃緊，成為待發射的弓弦。現場並不存在什麼實質威脅或戰鬥任務等著去完成，但自我改造的身體銘刻成自然，就連此時單膝著地的高跪姿也是，因為這個姿勢在持槍和負重時相對舒適，又降低姿態與人形輪廓的可視度，需要作出反應時也能快速起身。在原野草地，在粗糙的礫漠，在叢林盤結的樹根上，在黑泥攪和的融雪上，在廢棄房屋嵌滿細小瓦礫與玻璃碎片的地毯上，全世界的大家都是這樣做的。&lt;/p&gt;
 &lt;p&gt;「還有多久？」莫娜首先打破沉默。不是問他的決定，她需要確認午夜的證婚儀式還距離多遠。&lt;/p&gt;
-&lt;p&gt;「兩時二十三分。」西施惠晃了晃手臂內側便宜耐操的數位運動錶（又一個讓他在宴席中顯得格格不入的因素，莫娜早就叨唸過了），頭也不回，「不論接下來還打算做些什麼，現在就是成本最低的時候。」&lt;/p&gt;
+&lt;p&gt;「兩時二十三分。」西施惠晃了晃手臂內側便宜耐操的&lt;a data-passage=&quot;考察24&quot; id=&quot;a-k24&quot;&gt;數位運動錶&lt;/a&gt;（又一個讓他在宴席中顯得格格不入的因素，莫娜早就叨唸過了），頭也不回，「不論接下來還打算做些什麼，現在就是成本最低的時候。」&lt;/p&gt;
 &lt;p&gt;不下決定是代價最慘烈的決定。血的教訓不是真理，但說明某種規律。&lt;/p&gt;
 &lt;p&gt;「兄弟，我認真的，如果你想不清到底什麼值得花時間的話，我也沒有理由繼續留在這裡了。」他繼續保持著背對其他兩人的姿態，「但我不後悔我進了軍隊，這具身體是我自己選擇的監獄。」&lt;/p&gt;
 &lt;p&gt;西施惠不再說話。莫娜不知是出於自身的哀傷或為了撫慰，往西施惠比肩的位置靠了上去，但身體仍然面向無滾。西施惠將頭倚上她的身側。&lt;/p&gt;
@@ -313,7 +485,7 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;情緒封裝進真空裡，與外界的一切汙染與秩序隔離，靜置、冷卻。&lt;/p&gt;
 &lt;p&gt;又一個製作好的果醬罐被放進無光的瓶罐收納間裡，和其他過去封裝起來的玻璃罐並排著一同封存，它們瓶蓋上註記著內容物與時間的標籤早已無法辨別。&lt;/p&gt;
 &lt;p&gt;他好了。他能繼續了。時間再度流動。&lt;/p&gt;
-&lt;p class="branch"&gt;[[繼續|六]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="7" name="六" tags="" position="850,100" size="100,100">&lt;p&gt;「只要能將你的言語化為行動，用最少的血換取最多的眼淚被保存。」莫娜眼中燃燒的世界彷彿能淬鍊現實，「我們夫妻倆投入的工作、生或死就都值得賭上了。我們都跟你一樣相信。沒有更多可能的選擇了。」&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[繼續|六]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="7" name="六" tags="" position="850,100" size="100,100">&lt;p&gt;「只要能將你的言語化為行動，用最少的血換取最多的眼淚被保存。」莫娜眼中燃燒的世界彷彿能淬鍊現實，「我們夫妻倆投入的工作、生或死就都值得賭上了。我們都跟你一樣相信。沒有更多可能的選擇了。」&lt;/p&gt;
 &lt;p&gt;透明的眼淚滑落無滾烏黑的鱗片，其中映射的光線不知道是來自曠野的月光，還是婚宴的燈火。在家族安排的營養師與侍從照料下，他面部與全身的鱗片都光滑細緻，與他剛離開故鄉的時候完全不同。淚液順著鱗片的紋路，幾乎不受摩擦力影響地落下，他模糊地看見西施惠的肩膀也在顫抖。&lt;/p&gt;
 &lt;p&gt;「你想的也是一樣嗎，西施惠？」他問。&lt;/p&gt;
 &lt;p&gt;「兄弟，你的心思總是太細膩。」西施惠沒有回頭，只是向後豎起中指。「但講認真的啦，如果想讓你的猶豫不決害死我，現在還得排在好幾位狗官之後。自己努力找機會插隊唄，小白臉。」&lt;/p&gt;
@@ -348,12 +520,245 @@ Config.history.controls = false;</script><tw-passagedata pid="1" name="入口" t
 &lt;p&gt;「那麼，祝您今夜愉快，希望未來也都還能繼續服務您。」&lt;/p&gt;
 &lt;p&gt;無滾幾乎就要意識到，在那三秒裡，有什麼東西在她心裡完整地活過又死去了。&lt;/p&gt;
 &lt;p&gt;「謝謝妳，晚安。」&lt;/p&gt;
-&lt;p class="branch"&gt;[[回到開頭|入口]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="8" name="考察23" tags="" position="975,100" size="100,100">&lt;p class="cardtitle"&gt;考察 23&lt;/p&gt;
+&lt;p class=&quot;branch&quot;&gt;[[回到開頭|入口]]&lt;/p&gt;</tw-passagedata><tw-passagedata pid="8" name="考察20" tags="card" position="300,300" size="100,100">&lt;p class=&quot;klabel&quot;&gt;我們已經能夠理解的考察20&lt;/p&gt;
+&lt;h2&gt;地弦人的趾行雙足與踮弓鞋&lt;/h2&gt;
+&lt;figure&gt;&lt;a class=&quot;pic&quot; href=&quot;img/k20-1.jpg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;img/k20-1.jpg&quot; width=&quot;1600&quot; height=&quot;1131&quot; alt=&quot;設計圖：穿著紫色踮弓鞋的趾行腳側面，右側是鞋底與腳掌底面&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;a class=&quot;pic&quot; href=&quot;img/k20-2.jpg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;img/k20-2.jpg&quot; width=&quot;1600&quot; height=&quot;1131&quot; alt=&quot;設計圖：沒有穿鞋的趾行腳側面，右側是左右腳掌底面&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;&lt;/figure&gt;</tw-passagedata><tw-passagedata pid="9" name="考察21" tags="card" position="425,300" size="100,100">&lt;p class=&quot;klabel&quot;&gt;我們已經能夠理解的考察21&lt;/p&gt;
+&lt;h2&gt;騎槍化個人防衛武器套件&lt;/h2&gt;
+&lt;p&gt;莫娜從護衛團隊收來配戴在腰間的這把槍械，大小和收納方式近似放在快拔槍套內的手槍，卻具有卡賓槍（carbine）的外型特徵。事實上，與其說這是一把特定型號或形式的手槍或步槍，倒不如說是一套完整模組的其中一個樣貌；團隊將特定的零件像積木組合搭配起來後，得出一個小巧但操作起來&lt;a data-passage=&quot;槍、規格標準、物質文明&quot; id=&quot;k10&quot;&gt;像卡賓槍的產物&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;影片中為目前地球公開市場中，已知外觀最接近莫娜使用的槍械，可供參考。當然，影片中更接近手槍延伸套件，而莫娜配槍所用彈藥並非帝聯通常定義下的手槍彈。&lt;/p&gt;
+&lt;figure class=&quot;vid&quot;&gt;&lt;a class=&quot;yt&quot; href=&quot;https://youtu.be/wQbfNnUPtqw&quot; data-yt=&quot;wQbfNnUPtqw&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;播放影片：The Flux Raider&quot;&gt;&lt;img src=&quot;https://i.ytimg.com/vi/wQbfNnUPtqw/hqdefault.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;&lt;figcaption&gt;&lt;a href=&quot;https://youtu.be/wQbfNnUPtqw&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;The Flux Raider&lt;/a&gt;　Flux Defense&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;vid&quot;&gt;&lt;a class=&quot;yt&quot; href=&quot;https://youtu.be/_zZtqTqBmRk&quot; data-yt=&quot;_zZtqTqBmRk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;播放影片：Flux Defense MP17&quot;&gt;&lt;img src=&quot;https://i.ytimg.com/vi/_zZtqTqBmRk/hqdefault.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;&lt;figcaption&gt;&lt;a href=&quot;https://youtu.be/_zZtqTqBmRk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Flux Defense MP17&lt;/a&gt;　Pawan Kumar&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;vid&quot;&gt;&lt;a class=&quot;yt&quot; href=&quot;https://youtu.be/0V2FCZT5R3M&quot; data-yt=&quot;0V2FCZT5R3M&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;播放影片：Flux Defense - Raider Features&quot;&gt;&lt;img src=&quot;https://i.ytimg.com/vi/0V2FCZT5R3M/hqdefault.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;&lt;figcaption&gt;&lt;a href=&quot;https://youtu.be/0V2FCZT5R3M&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Flux Defense - Raider Features&lt;/a&gt;　Flux Defense&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;vid&quot;&gt;&lt;a class=&quot;yt&quot; href=&quot;https://youtu.be/INZi0dHDlI4&quot; data-yt=&quot;INZi0dHDlI4&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;播放影片：TACDEV Accessories for Flux Raider P320&quot;&gt;&lt;img src=&quot;https://i.ytimg.com/vi/INZi0dHDlI4/hqdefault.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;&lt;figcaption&gt;&lt;a href=&quot;https://youtu.be/INZi0dHDlI4&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;TACDEV Accessories for Flux Raider P320&lt;/a&gt;　Flux Defense&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;details id=&quot;f-cubit&quot;&gt;&lt;summary&gt;註｜地弦星的長度單位：肘&lt;/summary&gt;
+&lt;p&gt;1肘=0.61公尺；基本上可以視為地弦星的英尺，只有少數地區和民眾在用，沒人喜歡的單位制。帝聯主要使用的標準是聯尺，1聯尺=2.0012公尺。&lt;/p&gt;
+&lt;/details&gt;
+&lt;details id=&quot;f-pdw&quot;&gt;&lt;summary&gt;延伸外部資料&lt;/summary&gt;
+&lt;p&gt;超越手槍射擊效率，但既不是步槍，也不是衝鋒槍的&lt;a href=&quot;https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E9%98%B2%E8%A1%9B%E6%AD%A6%E5%99%A8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;個人防衛武器PDW&lt;/a&gt;&lt;/p&gt;
+&lt;/details&gt;</tw-passagedata><tw-passagedata pid="10" name="槍、規格標準、物質文明" tags="card" position="425,450" size="100,100">&lt;blockquote class=&quot;say epi&quot;&gt;&lt;p&gt;盜賊統治與賢明的政治家之間、強盜大亨與公眾恩人之間，不過是程度上的差異。&lt;/p&gt;&lt;p class=&quot;src&quot;&gt;——賈德．戴蒙（Jared Diamond）《槍炮、病菌與鋼鐵》第14章〈國家的誕生：從平等至盜賊統治〉&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2&gt;槍、規格標準、物質文明&lt;/h2&gt;
+&lt;p&gt;莫娜腰間那一把，只是這個系列的其中一個樣貌。這個系列要做的，是讓任何替家族做事的人，不管長著哪一種身體、出哪一種任務，拿到的都還是同一把槍：最裡面那組不碰身體的擊發機構，也就是火控組，不必跟著人改，包在外面的握把、槍托與外殼才照身體分尺寸，槍燈、瞄具、槍口裝置和彈匣這些配件則看需求換，換上去很快就能校準好。家族的開發計畫要的正是這樣一種能適應各種場景、能批量生產、好訓練也好配發的小型武器，連制式配件的歸零卡都要跟著制式化。至於可靠性，達標即可。&lt;/p&gt;
+&lt;p&gt;於是檯面上，它廣泛配發於那些具有準軍事特質的各部人員，從各類執法部門、自家各式各樣的維安場合、載具駕駛員的自衛，到常規軍隊的副武器乃至某些特種作戰場合；出現在不同場景、不同人的手上時，不熟悉武器的人甚至不一定能夠察覺它們名義上是同一款槍。&lt;/p&gt;
+&lt;p&gt;年鑑學派史學家布勞岱爾（Fernand Braudel）花了近25年寫地球人類15到18世紀的物質文明時，把火藥、火砲與火繩槍和小麥、房屋、衣著等看起來跟宏大歷史搆不上關係的細小物件放在第一卷，卷名是《日常生活的結構》，副標題是「可能與不可能」。在地弦星，可能與不可能的界限首先就從身體上被畫出來：換算成地球的公制單位，地弦人男性身高1.9到2.3公尺、體重170到180公斤，女性2.2到2.6公尺、240到260公斤，此外還有純陸行，因此比大多數地弦人都更強壯的地縛。&lt;/p&gt;
+&lt;p&gt;格林斯柴爾德家族勢力範圍內的人口與集團組成雖然和帝聯大多數地方一樣，以地弦人為主體，但也希望充分利用各種能被號召的人力資源，哪怕性別與種族產生的體格差異無法被跨越。其中對於賦予武力來說最基本的槍械，諸如握把與槍托等涉及核心人體工學經驗的部分，勢必得隨不同身體分出幾種尺寸，畢竟三種體格之間光是手掌結構、大小和指幅就能差距不小（你有看過地縛的兩雙手嗎？每個手掌的兩側都各有一隻&lt;a href=&quot;https://rca.ac.uk/news-and-events/news/dani-clode-ma-design-products-2017-is-using-her-third-thumb-design-to-show-how-the-brain-adapts-to-robotic-augmentation&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;對生拇指&lt;/a&gt;耶！持握東西的慣性邏輯和生理構造天生就跟只有一隻拇指的地球猿人和地弦人不同）。這跟平等沒有關係，而先是關於能否讓潛在資源變得能夠拿得出手的問題。&lt;/p&gt;
+&lt;details id=&quot;f-thumb&quot;&gt;&lt;summary&gt;地球的對照｜Third Thumb&lt;/summary&gt;
+&lt;p&gt;&lt;a href=&quot;https://rca.ac.uk/news-and-events/news/dani-clode-ma-design-products-2017-is-using-her-third-thumb-design-to-show-how-the-brain-adapts-to-robotic-augmentation&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Dani Clode: The Third Thumb Project&lt;/a&gt;　Royal College of Art&lt;/p&gt;
+&lt;figure class=&quot;vid&quot;&gt;&lt;a class=&quot;yt&quot; href=&quot;https://youtu.be/i1TkiN309_4&quot; data-yt=&quot;i1TkiN309_4&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;播放影片：Third Thumb Changes The Prosthetics Game&quot;&gt;&lt;img src=&quot;https://i.ytimg.com/vi/i1TkiN309_4/hqdefault.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;&lt;figcaption&gt;&lt;a href=&quot;https://youtu.be/i1TkiN309_4&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Third Thumb Changes The Prosthetics Game&lt;/a&gt;　Insider&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/details&gt;
+&lt;p&gt;能夠做到相同的，只有裡面不碰身體的那一組擊發機構，也就是火控組。地弦人與地縛的體型都比地球智人來得大，握把也跟著寬厚許多，剛好適合可以整組抽換的火控組，更大的空間彈性也讓能夠適配的火控組不只一種。&lt;/p&gt;
+&lt;p&gt;大氣是另一道界限：平地的氣壓是地球的2.1倍，也代表大氣更加濃稠、阻力更大，子彈減速得更快，莫娜腰間這把槍的有效距離只在200肘上下，若想要更近或更遠就會建議換不同輕重的彈種來適配，連帶換一組火控組與槍管，但至少不用從頭準備另外一把完全不同的槍。&lt;/p&gt;
+&lt;p&gt;發明才是需求之母，戴蒙在《槍炮、病菌與鋼鐵》中用這句話顛覆了過去認為人類因為需求而推動發明的進步觀點：多數技術，尤其是在後世看來具有突破性意義的，是先被做出來，在誕生之初也沒有明確的市場或需求，之後才由人們逐步摸索出用途，乃至產生依賴。當初開發販售這把槍的民營廠商齊格-騷工業（Zig-Zaor Industrie）讓火控組變得可拆卸，好讓消費者在不同套件間升級選購，並不是為了後來那些用途而做的發明，但格林斯柴爾德家族替它找到了軍工複合體的前途。&lt;/p&gt;
+&lt;p&gt;&lt;a data-passage=&quot;齊格-騷工業&quot; id=&quot;k11&quot;&gt;收購&lt;/a&gt;之後，只有火控組才是槍的本體，新做的外殼規格與其他部件可以隨人員與場景需求而調整搭配，讓供應與後勤更方便，而不是好幾款不同的槍同時在流通。而火控組與外殼怎麼接合、跟著瞄具走的歸零卡填哪些欄位，由家族訂成協定，檢驗用的量規也在家族手上，新的廠商做的外殼與配件只要證明自己過得了量規，就能接得進家族的供應鏈。&lt;/p&gt;
+&lt;p&gt;為了讓整個系列更有效地運用和配發於勢力範圍與各組織人員之內，家族治下各邦也紛紛修法，法律上的槍從此只認火控組，外面裝成手槍還是長槍都不再影響它自身的類別，配件則另外立法管制。由一條既存需求的產品線回頭決定法律怎麼定義產物，通常是成熟的工業複合體才有的政體特徵；我相信如果是布勞岱爾來評論，他會說資本主義的勝利靠的是讓自己和國家變得難以區分。&lt;/p&gt;
+&lt;details id=&quot;f-tA&quot;&gt;&lt;summary&gt;地球的對照｜互換是誰要的&lt;/summary&gt;
+&lt;p&gt;地球社會也走過類似的一條路，而且走得很慢，尤其在資本主義與工業、主權建立融洽的合作關係之前：直到1765年法國大革命前的波旁王朝晚期，法國才以王室命令統一火砲的口徑與砲架；1819年，美國陸軍和槍匠霍爾（John H. Hall）簽約，將零件可互換作為交貨條件，這讓後者在哈珀斯費里兵工廠花了5年多和15萬美元公帑才做到。早年也只有國營兵工廠做得到完全互換，民間承包商照同一把樣槍做出來的步槍，零件還得用銼刀修配，才達到差不多程度的順暢運作，遠遠不是只要能組裝起來就行。&lt;/p&gt;
+&lt;/details&gt;
+&lt;details id=&quot;f-tB&quot;&gt;&lt;summary&gt;地球的對照｜一顆子彈的標準&lt;/summary&gt;
+&lt;p&gt;1951年，北約盟國核心的英國宣布採用一種口徑較小的新步槍，美國堅持較大的口徑，1954年成為北約標準的是美國的7.62公釐；到了60年代，美國自己又再換成更小的5.56公釐。北約在1977到1980年重新比測，各國帶來的步槍沒有一支取得共識，最後標準化的只有子彈：口徑與彈殼照美國的5.56公釐，彈頭卻選了比利時FN公司（Fabrique Nationale）重新設計的SS109，比美軍原本的彈頭重，尖端多一塊鋼芯，為的是打得更遠、對人體與護甲更有穿透力；美國自己送去比測的彈頭落選，之後為了打這種子彈，還得把自家步槍的膛線改密，否則舊槍打新彈會飛不穩。&lt;/p&gt;
+&lt;p&gt;如果是冷戰後期才正式投入開發的個人防衛武器，對於到底要用什麼子彈拖得更久：比利時與德國的廠商各推出一種小口徑高速彈，即便到了冷戰後的2002年進行選用評測，當時評測偏向比利時那一種，但因德國代表團的反對，標準化就此擱置，到2021年才定案。事實上，如今兩種子彈仍各保有一個北約標準編號，不算真的有解答。&lt;/p&gt;
+&lt;/details&gt;
+&lt;p&gt;格林斯柴爾德家族在無滾與娥蘇拉夫婦接手主導家族經營之前，就已經在許多領域發展出同樣著重整合與開發協定的管理路線，長期經營下來，才有雄厚的工業生產與供應基礎，支持並保障了保皇運動期間的大量後勤需求。這種不斷積極整合產業與後勤的做法，甚至讓人聯想到帝聯前身當初的建國之路：只要是能用的，就「想辦法」整合進自己的貿易與供應鏈裡，不問價值觀，只看產業生態適應與品質、目標、產能之間的平衡。這些強勢的產業協定，也進一步重塑了帝聯重新統一後的工業規格、法律規章、採購條件等，這也使得後世在評價保皇運動時，對於皇血中央主權的復興與綠盾家族的擴張，更難以用中立的角度來審視或區分。&lt;/p&gt;
+&lt;details id=&quot;f-tC&quot;&gt;&lt;summary&gt;地球的對照｜統治者的四種辦法&lt;/summary&gt;
+&lt;p class=&quot;bib&quot;&gt;歷代統治者都混合使用以下四種方案來獲得支持：&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;武力壟斷：讓武器只留在菁英手上；武器一旦得靠工廠才做得出來，這個辦法就好辦得多。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;利益分配：以受歡迎的方式把收來的貢品重新分配給值得取悅的對象。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;維持公共秩序、遏止暴力：武力壟斷的正確利用方式。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;敘事建構：提供一套合理化統治的說法、規則乃至意識形態。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;——整理自馬順瑛在社區大學時為《槍炮、病菌與鋼鐵》第14章所做的課堂筆記&lt;/p&gt;
+&lt;/details&gt;
+&lt;blockquote class=&quot;say&quot;&gt;&lt;p&gt;優秀的青年才俊呀，當我們說「真實的」歷史時，應該首先意識到，這不代表發掘謊言或陰謀、找出所謂被侮辱與被損害的人，而是擴增我們所能夠認知到的現實，以及它們之所以成為現實的條件。&lt;/p&gt;&lt;p class=&quot;src&quot;&gt;——節錄自《帝聯近代史：全球化的衰亡與超國家政體的再現》作者安戈-羅伯（Ango-Lob）的神王退位紀念演講〈為何我們渴望一個時代的總結〉&lt;/p&gt;&lt;/blockquote&gt;
+&lt;details id=&quot;f-tD&quot;&gt;&lt;summary&gt;延伸外部資料&lt;/summary&gt;
+&lt;p class=&quot;bib&quot;&gt;費爾南．布勞岱爾（Fernand Braudel）《15至18世紀的物質文明、經濟和資本主義》（Civilisation matérielle, économie et capitalisme, XVe–XVIIIe siècle）卷一《日常生活的結構：可能和不可能》（Les Structures du quotidien : le possible et l&#x27;impossible）：火藥、火砲與火繩槍和小麥、房屋、衣著寫在同一卷。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;布勞岱爾在約翰霍普金斯大學的三場演講（英譯本 Afterthoughts on Material Civilization and Capitalism，1977）：資本主義與國家那一句的出處。&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;賈德．戴蒙（Jared Diamond）《槍炮、病菌與鋼鐵》（Guns, Germs, and Steel）第13章〈發明為需求之母〉（Necessity&#x27;s Mother）、第14章〈國家的誕生〉（From Egalitarianism to Kleptocracy）。&lt;/p&gt;
+&lt;/details&gt;</tw-passagedata><tw-passagedata pid="11" name="齊格-騷工業" tags="card" position="425,600" size="100,100">&lt;h2&gt;齊格-騷工業（Zig-Zaor Industrie）&lt;/h2&gt;
+&lt;p&gt;設計這個系列的齊格-騷工業（Zig-Zaor Industrie）起初只是一間中等規模的地方家傳企業，雖然由傳奇槍匠雷-納特斯（Re-Nots）的養子主持，主要面向的仍是民間市場與客製化訂單。這個系列原本也不是什麼大型計畫，只是在當地管理槍械的&lt;a data-passage=&quot;舊法&quot; id=&quot;k12&quot;&gt;法規框架&lt;/a&gt;下，替自家手槍那組可拆卸的火控組（擊發機構）做的升級套件，靠一支臂托避開了「具有槍托即為長槍」的管制定義與相應的稅額。然而，這種可以隨消費者需要進行任意組合和模組化升級的特性，在同業展覽時給家族出訪的代理人留下了印象。&lt;/p&gt;
+&lt;p&gt;1個地弦年後，齊格-騷工業因為大量起因不明的走火案例與傳聞陷入爭議，掉落走火、手指未扣動扳機即擊發的事故錄像與目擊證詞在坊間流傳，公司隨之陷入多重訴訟、高額集體賠償、採用產品的官方部門調查與產品召回的困境。因此當格林斯柴爾德家族名下的法人表示願意低價收購、協助擺脫相關問題時，公司主理人基本上得到的是一個無法拒絕的提議。&lt;/p&gt;
+&lt;p&gt;於是齊格-騷工業整合進綠盾家族事業的&lt;a data-passage=&quot;槍、規格標準、物質文明&quot; id=&quot;k13&quot;&gt;輕火器供應鏈&lt;/a&gt;，幾乎停止對民間零售市場的供應。原先的火控組照家族的開發指示重新設計，延伸出對應不同彈種的型號、各種尺寸的外殼與操作配件；計畫對可靠性只要求達標，制式配件倒是連歸零卡都要跟著制式化。歸零卡是跟著瞄具與雷射指示器走的一張紀錄，記著瞄具的型號、裝在槍身的哪一格、該修正多少；人員照卡把瞄具裝上另一個外殼，大量減少重新校準所需的彈藥量與知識門檻。只需針對不同任務場合進行零件配發，不必重新訓練，也大大降低快速、分散生產與補給的麻煩與成本。當帝聯內各派閥勢力在檯面下鬥爭不斷時，這個系列方便在各地分開製造、拆散運送、重新組裝與快速校準的特性，充分兼顧了攜行、整補、維修替換乃至偷渡的隱蔽性。&lt;/p&gt;
+&lt;p&gt;在分裂時代早期常見的低烈度衝突與治安戰中，格林斯柴爾德家族支持的暴動、民兵、私人軍事承包商與準軍事部門的&lt;a data-passage=&quot;代理人&quot; id=&quot;k14&quot;&gt;帶槍文職人員&lt;/a&gt;因此獲得不可取代的優勢，能夠更廣泛頻繁且低成本地製造對手的麻煩，或為自己解決麻煩。當然，槍只是眾多必要流通的其中一個項目，反而算是小問題。對於家族的依賴與合作關係，往往是更有價值的貨幣。&lt;/p&gt;
+&lt;p&gt;等到器具本身的可靠性與流通手法的有效性都確立之後，家族治下的幾個自治邦也相繼&lt;a data-passage=&quot;修法&quot; id=&quot;k15&quot;&gt;修法&lt;/a&gt;，重新規定槍械部件的定義與分類，以及哪些人員准許配戴，為生產、使用、配發等流程取得更高的彈性，也讓對手更難防堵與評估武器的用途與流向。&lt;/p&gt;
+&lt;blockquote class=&quot;say&quot;&gt;&lt;p&gt;凡是替它做事的身體，它就照那人的身體，造一支可以握在手中的自由。&lt;/p&gt;&lt;p class=&quot;src&quot;&gt;——保皇運動期間流傳在坊間呼召動員的宣傳語，起源不明&lt;/p&gt;&lt;/blockquote&gt;</tw-passagedata><tw-passagedata pid="12" name="舊法" tags="card" position="300,750" size="100,100">&lt;h2&gt;舊法&lt;/h2&gt;
+&lt;p&gt;「騎槍」的意思與地球的卡賓槍（carbine）異曲同工：卡賓槍原是相對於當時步兵的標準尺寸步槍，配給騎兵的「較短的」槍，騎槍則是地弦人為了在空中飛行與騎乘時方便操作、收納而做的較短而緊湊的長槍，在地弦星大部分區域的法律和觀念上通常屬於長槍。&lt;/p&gt;
+&lt;p&gt;當地的舊法對槍械有兩項核心認定。一是類別：槍械分為手槍與長槍，具有槍托者（立法之初單純順著能否抵肩瞄準射擊，這項核心影響持握姿勢、穩定性與射擊效率等身體感的部件）一律視為長槍，有更多管制規範與持有門檻，配的稅額也比手槍高。二是本體：管制序號刻在哪裡，代表哪些部分算是槍，其餘部件不另編號，算作「配件」，管制較少或不予管制。機構、可打的彈種則是輔助性的加權項。&lt;/p&gt;
+&lt;p&gt;齊格-騷的套件兩項都用上了：尾端裝的是臂托，也就是名義上固定在前臂、輔助單手持槍的支架，法律上不算槍托，整把仍按手槍課稅；火控組可以整組拆下，本體就是它，外殼不算槍，許多部件因此更容易備製與流通，不必受限於某個特定的整體型號，也不必替部件另外登記管制序號。&lt;/p&gt;
+&lt;blockquote class=&quot;say&quot;&gt;&lt;p&gt;付手槍的稅額，買騎槍的體驗。再不讓自由與安全打折扣！&lt;/p&gt;&lt;p class=&quot;src&quot;&gt;——該產品系列最初由齊格-騷工業推出時的宣傳標語&lt;/p&gt;&lt;/blockquote&gt;</tw-passagedata><tw-passagedata pid="13" name="修法" tags="card" position="425,750" size="100,100">&lt;h2&gt;修法&lt;/h2&gt;
+&lt;p&gt;家族治下的幾個自治邦相繼修正槍枝管理法條，各邦條文大同小異，以下節錄其中一部。&lt;/p&gt;
+&lt;div class=&quot;law&quot;&gt;
+&lt;p class=&quot;lawt&quot;&gt;槍械管理條例修正條文（節錄）&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第二條　本條例所稱槍械，指火控組，即容納擊發機構、得整組拆離之部件。擊發機構不能拆離者，以其槍身視為火控組。&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;槍管、外殼、槍托、握把、瞄具及其他得與火控組組合之部件，為配件。&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第三條　火控組依其適用之彈種區分型式，其型式由主管機關公告之。&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;同一火控組不論組成手槍或長槍，均按其型式登記及課稅。&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;（原第二項「具有槍托者，視為長槍」刪除）&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第五條　火控組應刻印管制序號。&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;配件之製造、販賣、運輸及持有，以具法定身分之人員或經申請許可者為限；其管理辦法另定之。&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;外殼應留視窗，使管制序號無須拆解即可辨識。&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第六條　非屬公告型式之火控組，不得製造或販賣。&lt;/p&gt;
+&lt;p class=&quot;sub&quot;&gt;型式之公告，以經主管機關指定機構檢驗合格者為限；檢驗項目包括擊發耐久、保險機能、掉落及量規檢驗，其標準由主管機關定之。&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第九條　下列人員得配戴槍械：&lt;/p&gt;
+&lt;p class=&quot;it&quot;&gt;一、依法令執行公務之人員。&lt;/p&gt;
+&lt;p class=&quot;it&quot;&gt;二、受主管機關許可之事業僱用，執行護衛、押運或巡守職務之人員。&lt;/p&gt;
+&lt;p class=&quot;art&quot;&gt;第十四條　本條例修正施行前已登記之槍械，其火控組非屬公告型式者，原登記人得繼續持有，但不得轉讓。&lt;/p&gt;
+&lt;p class=&quot;why&quot;&gt;修正說明（節錄）　對槍械之各部零件逐一管制，實務上窒礙難行，爰改依人員資格管理。&lt;/p&gt;
+&lt;/div&gt;
+&lt;details id=&quot;f-tE&quot;&gt;&lt;summary&gt;施行之後&lt;/summary&gt;
+&lt;p&gt;施行之後，登記簿上只剩火控組：外殼、槍托連同長槍的槍管與槍機都成了配件，不編號也不登記，買賣與運送只問經手的人有沒有身分或許可。持有整箱槍管與槍機而沒有火控組，在法律上不算持有槍械，是否違法則視持有人而定。&lt;/p&gt;
+&lt;p&gt;火控組的型式按彈種區分，同一型式底下卻可以換上不同長度的槍管，手槍型式的火控組裝進長槍的外殼，登記與稅額都不變。&lt;/p&gt;
+&lt;p&gt;擊發機構拆不下來的舊式長槍，槍身視為火控組，因為不屬公告型式，不能再製造、販賣，已登記的也不能轉讓。&lt;/p&gt;
+&lt;p&gt;檢查時要從外殼上的視窗讀火控組的序號，光看外形分不出一把槍合不合法。&lt;/p&gt;
+&lt;/details&gt;</tw-passagedata><tw-passagedata pid="14" name="代理人" tags="card" position="550,750" size="100,100">&lt;h2&gt;代理人(Factor)&lt;/h2&gt;
+&lt;p&gt;外交官頭銜一半是掩護。另外那一半，指的是那些不在編制表上、資產也不在自己名下，卻替格林斯柴爾德在物理世界扎根的人，家族內部一般稱作代理人。&lt;/p&gt;
+&lt;p&gt;帝聯中央崩潰以前，格林斯柴爾德家族單純靠金融起家，沒有實業。當資本無法僅靠自身在動盪的社會中保全自己時，這些代理人開始出現於失序的帝聯各處。她們走訪基層與產業、蒐集情資、承攬有益於家族事業的標的，在地方上經營自己調度得動的人手，綠盾這個稱呼才真正在物理世界的運作中扎根。&lt;/p&gt;
+&lt;p&gt;她們遞到別人手上的名片可能各式各樣，商會幹事、運輸行押運主任、民間非營利團體採購人都有；代理人沒有特定的出身或發源地，沒有固定的頭銜或正式的職位，自身名下通常也沒有明確的資產內容。&lt;/p&gt;
+&lt;p&gt;人們只能確信，格林斯柴爾德家族的意志在哪裡出現呼求，哪裡就有人與代理人打過交道，由此也就有了各種稱呼，外地的生意人會叫她們掮客broker與買辦，對手叫她們綠盾的白手套，受她們拉攏的人則稱為坐莊的或庇主。&lt;/p&gt;
+&lt;p&gt;這諸多行走於灰影中的一位，我是借&lt;a data-passage=&quot;代理人的夢&quot; id=&quot;a-dream&quot;&gt;莫娜年幼時的眼睛&lt;/a&gt;所見到，那時的她已經有了名字，卻還沒有頭銜。&lt;/p&gt;
+&lt;blockquote class=&quot;say&quot;&gt;&lt;p&gt;我們是家族伸出去的鬚，碰到什麼，家族就知道什麼。剪掉幾根，家族不會痛；也因為不會痛，沒有人會專程來剪妳。&lt;/p&gt;&lt;p class=&quot;src&quot;&gt;——一名代理人交接時對接手者說的話，由接手者日後轉述&lt;/p&gt;&lt;/blockquote&gt;</tw-passagedata><tw-passagedata pid="15" name="代理人的夢" tags="card dream" position="550,900" size="100,100">&lt;p&gt;暮色裡，地面、雲幕、建物的界線模糊不清。從建物延伸出來的退台，起降指引燈壞了一半，亮著的幾盞排不成線。莫娜在空中多繞了一圈，才敢收翅下降，從一般默認的北面進場。落地時她踩過頭，錯過了起降區攔阻用的彈性安全繩，差點撞上邊界的柵門，尾巴也掃翻一只空紙箱。&lt;/p&gt;
+&lt;p&gt;誰會把這東西留在這裡？莫娜抬頭看向柵門。&lt;/p&gt;
+&lt;p&gt;柵門另一頭的欄杆邊蹲著幾個地縛，各自捧著一件巴掌大的東西朝河對岸舉著。紙箱還在風勢下翻滾，他們已經把手揣回懷裡。&lt;/p&gt;
+&lt;p&gt;柵門上著鍊，風吹得鍊子直響。門裡站著一個地縛，衣著素淨，裹得嚴實。四只袖口都繫到腕上，領子扣得很高，長長的頸子只露出半截，除此之外全身能看見鱗片的部分只有一張臉和兩雙手。土灰色的鱗片，在夕陽的光線下一片暗沉，和地弦人完全不同。對方看著紙箱滾到柵邊停住，才摸出鑰匙。單單一把，沒繫牌子，像是另外打的備份。她的，不對，地縛的男性體格比較大才對，所以是他？總之對方的肩膀比母親還寬上不少，也更高大。才離開初等教育不滿一地弦年的莫娜，學伴和家教裡都沒有地縛，見過的只有給家裡管債券的其中幾個。地縛不像地弦人一樣，男性有明顯更突出的吻鼻⸺他們的臉看起來都一樣扁。&lt;/p&gt;
+&lt;p&gt;莫娜先繫上腰背的鈕扣，再繫翅肢上的，內翼那顆卡在扣眼裡，她用指甲挑了兩次才扣上。她在家裡穿得隨性得多，傭人不會管她。這趟出門理當是代表家族來辦事，但該體面到什麼程度，母親和執事都沒有交代，總之穿得專業點大概不會錯。&lt;/p&gt;
+&lt;p&gt;門裡的地縛等她扣完，沒有催，也沒有別開眼。母親也是這樣等她的。那麼應該是女人吧。對方靠軀幹內側的一隻手開鎖，外側那雙手握在門把上。鉸鏈唧⸺地響，她兩雙手都用上了才把門拉開。聽起來鏽得很嚴重。社區的退台應該是普通地弦人每天都會用到的，想錯了？&lt;/p&gt;
+&lt;p&gt;「新派來這裡的家裡人，妳就是她們的閨女？」對方退到門邊時說道，用的是帝都中南那一支的帝聯通用語，說得很流利。&lt;/p&gt;
+&lt;p&gt;「母親說妳會在這裡。」莫娜回的是她從小講慣的邊境北方方言。&lt;/p&gt;
+&lt;p&gt;「她們直接寫信給我，沒經過當家那邊。照規矩，妳這樣的小姐要用人，該是當家開口。」代理人說的那個「我」，發音是通用語中女性的自稱。「信上說來的閨女還不到&lt;a data-passage=&quot;考察・紀年與雙日&quot; id=&quot;a-age&quot;&gt;5歲&lt;/a&gt;，我看了三遍，差點以為是同行拿我尋開心。後來想想，大概是倉庫那件事。」&lt;/p&gt;
+&lt;p class=&quot;stretch&quot; id=&quot;s-lesson&quot;&gt;莫娜耳廓上的羽鰭抖了一下，沒有接話。但引起反應的不是倉庫裡不快的回憶⸺地縛也會甘願讓女人作頭頭嗎？這跟&lt;span role=&quot;button&quot; tabindex=&quot;0&quot; class=&quot;unf in&quot;&gt;她學到的印象&lt;/span&gt;不太一樣。&lt;span class=&quot;unf-x&quot; hidden&gt;但帝都中南方言這種較古老的通用語形式，確實只針對地弦人男女之間的生理區隔作了設計，而沒怎麼顧慮到地縛生理特徵所受的限制。所以地縛不分男女，早期要講通用語，幾乎都只能是女性的那一套發音，成了帝聯創立初期地縛對學習和使用通用語有所抵斥的因素之一。&lt;/span&gt;莫娜把自己從家教的課程內容拉回來。也可能只是外地來的地縛學話學得習慣了，謹慎一點吧。&lt;/p&gt;
+&lt;p data-beat&gt;活動區只擺了一張居民會社的桌子，其餘幾張和十來張折椅一起收攏在牆邊。折椅只撐開三張，兩張擺在桌子的一側，另一張在對面。樓梯口上來一個地縛老頭，帽簷拉得很低，拿一把舊掃帚沿著退台邊緣掃落葉。他經過桌子時朝代理人點頭，眼睛始終沒抬，把一本借用簿擱在桌角。&lt;/p&gt;
+&lt;p&gt;「會社的帳是他在管的。」代理人等老頭走遠才開口，往擺了兩張椅子的那一側走去，坐下來翻開簿子，照著格子填。&lt;/p&gt;
+&lt;p&gt;莫娜站著，眼睛差不多和坐著的她一樣高。她不想站著等人寫字，側過身，讓尾巴從椅背開口的那一側順進去，也坐下來，單邊的支架吱了一聲。坐定以後再看對方，就得仰著頭了。簿子在她這一側是倒的，不過字還讀得出來：時辰，事由，借用人。事由寫的是「測量驗收」，上面連續幾行也是。&lt;/p&gt;
+&lt;p&gt;「燈壞了幾盞、門鏽成什麼樣，他都記，字還挺工整，畢竟是讀過書的。」代理人手上的筆沒停。「記完就擱著，等別人來處理，這種情況我看多了。許願靠自己，犧牲靠別人，成就靠上天。」&lt;/p&gt;
+&lt;p&gt;代理人簽完名，將筆一扔，懶洋洋地往後靠坐，甚至把身旁的另一張空椅拉向自己，張開一隻手臂搭在椅背上。莫娜的視線從簿子移到代理人腰間，外搭背心的下襬跟著手臂一起敞開，底下露出一截槍套的皮革邊緣。&lt;/p&gt;
+&lt;p&gt;「但現在我也搬進這裡來住了，他們會逐漸學會的。」代理人的臉一部分被遮在夕陽照不到的陰影裡。「我的同族明明世代活在都市裡，大部分卻從沒想通過自己的處境。嘛，也是因為太習慣都市，所以覺得理所當然了吧。然而明天並不會自動和今天一樣，自己的秩序得自己付出。」&lt;/p&gt;
+&lt;p&gt;「說了這麼多。會社肯借，是因為妳走進來時身上帶著槍。」而且還是我們家發給妳的。&lt;/p&gt;
+&lt;p&gt;「噢，原來是這麼簡單粗暴的道理嗎，大小姐？但是『槍』比我先到這棟樓呦。前天就有住戶看見新車床了，所以今天我們才有桌椅能坐在這裡說話。」&lt;/p&gt;
+&lt;p class=&quot;stretch&quot; id=&quot;s-name&quot;&gt;代理人的手擱到簿子上。最後一格的簽名在莫娜這一側是倒的，她看了兩遍。&lt;span role=&quot;button&quot; tabindex=&quot;0&quot; class=&quot;unf in&quot;&gt;地縛的名字&lt;/span&gt;她認得的沒幾個，分不出這是取給男人的還是女人的。&lt;span class=&quot;unf-x&quot; hidden&gt;即便是在帝聯內，通常也只有地弦人會在成為自由公民時用通用語登記成年禮後的社會名，地縛沒有所謂真名，也不會給自己新名字。&lt;/span&gt;後面的姓氏確實是更靠近首都中南方的，再別的就看不出來了。代理人端詳著莫娜的眼神，等她看完，才把簿子闔上。&lt;/p&gt;
+&lt;p&gt;「妳在那間倉庫裡待了半天，看守給妳送了兩餐，那裡通常是沒熱食吃的。」&lt;/p&gt;
+&lt;p&gt;「他們不讓我走。」&lt;/p&gt;
+&lt;p&gt;「他們是我照顧的人，現在還不認得妳的臉。熱飯是妳家執事交代給我的。」&lt;/p&gt;
+&lt;p&gt;「所以母親找妳，是因為那些人聽妳的，不聽我們家。」&lt;/p&gt;
+&lt;p&gt;「他們聽給他們飯吃的人，這幾季剛好是我。」&lt;/p&gt;
+&lt;p&gt;「妳可以再多留我吃幾頓飯，看還有誰聽妳的。」&lt;/p&gt;
+&lt;p&gt;代理人點頭笑笑，沒有表示什麼。目光轉到了退台邊緣的欄杆。&lt;/p&gt;
+&lt;p&gt;欄杆邊那些男女又朝對岸舉起手來，雖然天色變得昏沉，但現在莫娜看得更清楚了。他們把某個小小的東西對到眼睛前，透過它朝外看出去。望遠鏡？總不可能是萬花筒吧。代理人朝其中一位伸手，那人走來把東西放進她掌心。代理人把弄了一下，又交還回去。&lt;/p&gt;
+&lt;p&gt;「精度表現穩定嗎？」&lt;/p&gt;
+&lt;p&gt;「今天很晴朗，距離2聯里以下時都沒有跟廠商宣稱的誤差範圍差太多。起霧時還得再試試看。」&lt;/p&gt;
+&lt;p&gt;那人說話時沒有停手，一雙手握著那東西，另一雙手拿衣角擦它前頭的玻璃。&lt;/p&gt;
+&lt;p&gt;「下個月開始日夜溫差會比較大吧，你們也偶爾該去後山熟悉一下自家環境。」&lt;/p&gt;
+&lt;p&gt;「老泰戈是做生態調查的，對戶外用品比較熟，我請他去盯還沒有登山鞋和外套的那幾個，趕緊領了補貼去買齊。」那人說的「我」，也是女性的自稱。莫娜不確定「她們」是因為代理人和本地地縛的語言不通而說帝聯通用語，還是刻意講給她聽的。&lt;/p&gt;
+&lt;p&gt;「老泰戈應該是後天才回市區，他如果又想推託搞孤僻的話跟我說。再提醒大家一次，準備好的才准上山，別給我捅婁子讓當局出動搜救隊。」&lt;/p&gt;
+&lt;p&gt;那人把擦玻璃的那雙手舉到肩膀高，掌心張開。「我懂。我們是地縛。我們應該是不會冒險犯難的散沙。」&lt;/p&gt;
+&lt;p&gt;「別擔心，真出了事還是來找我。」&lt;/p&gt;
+&lt;p&gt;「是。」&lt;/p&gt;
+&lt;p&gt;「你們也偶爾多帶下小凱他們，浪費些材料沒關係。他們那邊做焊點的速度和良率提升的話，你們會省不少麻煩，我也比較有機會爭取到高級一點的單給大家。」&lt;/p&gt;
+&lt;p&gt;「知道了，為了第三套車床。」&lt;/p&gt;
+&lt;p&gt;「噗哧，我隨便講講你們還當真呀，就只會做工。沒事了，順道讓家裡人欣賞下你們的手藝唄。」&lt;/p&gt;
+&lt;p&gt;「嘻，來的果然是大小姐呀！還得是大哥才能替我們請得動。」&lt;/p&gt;
+&lt;p&gt;「別屁話。你以為我自願的呀？」&lt;/p&gt;
+&lt;p&gt;欄杆邊來的人無聲地咋舌，把東西遞向莫娜，然後就離開了。對方直到再次加入欄杆邊的團夥為止，一次都沒有正眼對著自己過。&lt;/p&gt;
+&lt;p&gt;「妳在倉庫裡看見的就是這些，或者說，它們組裝前的樣子。」代理人的兩雙手在空中比劃了下，模仿產線工人的樣子。&lt;/p&gt;
+&lt;p&gt;莫娜注視接過來的東西。比茶碗小，外殼還有3D列印的層紋，拆支撐留下的疤和絲屑都沒有磨光，有一個放到眼睛前觀看的目鏡，另一面嵌著清澈的小片玻璃，罩著三顆孔洞，看起來像種鏡頭。側邊有一顆按鈕。代理人另外從桌子對面推來一支手機。「對岸那座水塔。對準，按住。」&lt;/p&gt;
+&lt;p&gt;莫娜照做。手機的螢幕跳出三排數字，方位、距離和俯仰角。她繼續按著按鈕，轉向河邊的一根煙囪，數字跟著跳動變換。&lt;/p&gt;
+&lt;p&gt;「誰都會用。」&lt;/p&gt;
+&lt;p&gt;「鎮上賣菜的也會。對準了按一下，配合手機自帶的定位功能，加上我們接下來要搭建的自組網路，」代理人又推過來一個東西。類似的外殼，但只有凸出來的一根天線。「那一頭就可以直接收到即時的座標指引資訊；如果裝個支架讓手機的相機鏡頭對著目鏡，就連畫面紀錄都有了。用不著學怎麼觀測回報。嘛反正我是沒跟人學過請求導引和修正之類，也教不來就是了。」&lt;/p&gt;
+&lt;p&gt;「重點是網路接給誰用吧，你說的那一頭是？」&lt;/p&gt;
+&lt;p&gt;「把火砲和無人機送出去的人吧，這部分我管不著。我是搞建設和營運的，又不懂那什麼，叛亂？起義？我不知道她們都給小姐讀哪派意識形態的教科書，總之家裡人派妳來時有講過吧。」&lt;/p&gt;
+&lt;p&gt;「低功率的網狀無線電只能算是電子玩具吧？而且還是在障礙物這麼多的都市裡，這種東西拿來用在正面衝突，問題太多了。」&lt;/p&gt;
+&lt;p&gt;「呦沒想到小姐也對流行挺敏感的，但用法千千萬萬，我說過了，我不負責驗證。至少目前是如此。」&lt;/p&gt;
+&lt;p&gt;莫娜的指甲在外殼上敲了敲，摳弄它的紋理和絲屑，咖噠，咖噠，唰。她把它翻過來看底部，沒有廠牌，甚至沒有序號。軍規採購標準有它的意義，但也不是放在什麼地方都正確。家裡這麼分配資源，是打算從哪間軍工企業把蛋糕切過來呢？&lt;/p&gt;
+&lt;p data-beat&gt;「報關寫的是量地儀器的零件，拆開來也確實是。」代理人把它拿回去，還給欄杆來的人。「雖然基於一些原因，我現在不負責採購和物流這樣的肥差了，但有同行替我說話，身分跟份額都留住了。當家把我撤到這一區，也算是繼續處理自己熟悉的物件。」&lt;/p&gt;
+&lt;p&gt;莫娜把手機勾到手邊。&lt;/p&gt;
+&lt;p&gt;「家族不久前才開始接觸這座城市，你來這裡時沒什麼人可用吧？」&lt;/p&gt;
+&lt;p&gt;「做這個的人是我一戶一戶找來的，平常還是照常工作、和家人生活，來做事時就會被接來住到樓下，在自己房裡做，做完拿上來對著我們列定清單的參照標的校一遍。這件事家裡沒有交代過，是我按照過去經驗先開始做的，我的工人朋友也得吃飯的。」&lt;/p&gt;
+&lt;p&gt;莫娜把手機拿起來，在螢幕上到處點。除了那幾排數字，裡面什麼也沒裝。「反正遲早要做，我相信家裡不會有意見，反而是先開始做的人先樹立標準。」&lt;/p&gt;
+&lt;p&gt;「年紀輕輕還真開明，相信家長們也是相同想法吧。」&lt;/p&gt;
+&lt;p&gt;代理人從領口拉出一條繩。繩上繫著半片墨綠的盾片，比拇指短了一截，一邊是切開的直口，沿著直口刻了兩個姓氏，每個字都只剩半邊。對方用一隻手的兩根拇指夾著，讓莫娜看。&lt;/p&gt;
+&lt;p&gt;「一邊是當家的姓，一邊是我的。本家那裡的工坊做的，好像是模仿地弦人古時候首領發給封建下屬的盾形鱗。我們地縛沒有這種習俗，也不曉得這有什麼好復辟的，我拿到的時候問過，這算首飾還是算字據。」&lt;/p&gt;
+&lt;p&gt;莫娜看了看那片墨綠，又看了看自己的手背。顏色和質地幾乎相同，但前者因為磨損而發白一些。她往桌上闔起來的簿子瞥了一眼。&lt;/p&gt;
+&lt;p&gt;「另一半在當家手裡。哪天有人來問這批貨，當家把她那一半拿出來，貨就算家裡的。她要是不拿，發下去的單子上只有我的名字。到時候做這個的人可以推說只是照單子做，我推不掉，也不會這麼做。」代理人把盾片塞回領口。「妳父母沒有我的契，這趟算是借。借了要怎麼還，她們得自己去跟當家談。」&lt;/p&gt;
+&lt;p&gt;莫娜把手機擱回桌上。「本小姐可以給你那些人更多。」&lt;/p&gt;
+&lt;p&gt;「拿什麼給？妳父母的錢，還是當家的？」&lt;/p&gt;
+&lt;p&gt;莫娜撥弄螢幕畫面的手停在半空。&lt;/p&gt;
+&lt;p data-beat&gt;掃帚聲繞回桌子這一頭，就沒有再走遠。&lt;/p&gt;
+&lt;p&gt;「孩子，妳父母要的是⸺」&lt;/p&gt;
+&lt;p&gt;「漢盾-璦理。」&lt;/p&gt;
+&lt;p&gt;代理人頓了一下，點頭。「她們還沒打算讓妳去考核自由公民證，但家裡已經給妳辦成年禮，也有了社會名。行，那就是漢盾-璦理小姐了，我沒差。妳父母要妳認得這一區的門路，我要我那些工人的工錢從會社的公產帳走。帳上有這一筆，他們就算是替會社做代工的住戶，即便有人來查，這裡也只是一個居民社團。會社現在不敢自己收錢，除非議事桌上坐著一個綠盾的人。」&lt;/p&gt;
+&lt;p&gt;「你嫌脖子掛著的那片不夠，還要拿我的鱗片和羽毛去作保。」&lt;/p&gt;
+&lt;p&gt;「真是愛惜羽毛呀，但小姐憑什麼就一定得讓家長保護在手掌心呢？」&lt;/p&gt;
+&lt;p&gt;代理人內側那雙手擱在簿子上。外側的一隻手本來就搭在椅背上，把空椅轉了半圈，開口朝著她。另一隻拍了拍椅面，拍完就擱在那裡。&lt;/p&gt;
+&lt;p&gt;莫娜坐在原位，聽對方往下說。&lt;/p&gt;
+&lt;p&gt;「凡事都有價碼，只差在換不換得出手。倉庫那一趟，我可沒讓妳少過一根喔。總之妳來，坐著就行。每次議事妳來，我負責說話。坐滿一個月，這一個月裡剩下的貨走完，帳也做平了，」代理人每說一方就往桌上攤開一隻手，「會社和居民有小費有信心，我有新的組織和實績，家族的布局可以在邊境之外扎根，妳家就近獲得新的忠誠，皆大⸺」&lt;/p&gt;
+&lt;p&gt;「好像我都不懂一樣。半個月。」我們家給你賣臉可沒這麼便宜。&lt;/p&gt;
+&lt;p&gt;「一個月。開會那天妳早一刻到，幫老頭排桌椅。」&lt;/p&gt;
+&lt;p&gt;桌上手機的螢幕暗了下去。莫娜把它連同帶天線的那一個推回桌子對面。「社區服務嘛，有什麼難的。要對一下口徑當然沒問題，但本小姐不習慣佔著別人的位子不做事。你的人，我要一個一個見。介紹的時候，你可以說我是誰家的，但我的名字最好是讓他們都記清楚了。」&lt;/p&gt;
+&lt;p&gt;代理人沒有回話，起身往樓梯口走，欄杆邊的人跟在後面。掃地的老頭抱著掃帚讓到一旁。莫娜起身，解開翅肢的鈕扣，舒展地甩了甩，腰背上那幾顆暫且留著。老頭這才走到桌邊，把簿子收進懷裡。她走到柵門邊，看代理人的頭頂一層一層往樓梯井裡沉下去。&lt;/p&gt;
+&lt;p&gt;「對了，下次換套打扮吧。」代理人喊出聲時，莫娜已經看不見對方的臉了。「認識人的機會到處都是，但妳穿這一身，很難不把妳看成外人。」&lt;/p&gt;
+&lt;p&gt;代理人身後的一眾地縛男女笑出聲來。她開始聽得出地縛男女的聲線差異了。&lt;/p&gt;
+&lt;p&gt;「誰會當我是外人？你不是要用我的姓氏嗎？」&lt;/p&gt;
+&lt;p&gt;樓梯井裡只剩腳步聲，一階一階往下。&lt;/p&gt;
+&lt;p&gt;「那我該穿啥？」莫娜又喊。&lt;/p&gt;
+&lt;p&gt;「這不就是社區服務的目的嗎，漢盾-璦理小姐。」聲音隔了好幾層才傳上來。「讓鄉親們好好認識妳的面貌。第一印象可是很重要的。」&lt;/p&gt;
+&lt;p class=&quot;coda st&quot; data-beat&gt;停頓。腳步聲，停頓。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;停，回來。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;是的，漢盾-璦理小姐。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;即便是家裡那些債券管理人，都沒有你這種本事，你是怎麼做到的？&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;玩債券的？噢列祖先皇呀，小姐妳&lt;span role=&quot;button&quot; tabindex=&quot;0&quot; class=&quot;cyc&quot; data-o=&quot;太看得起|別笑話&quot;&gt;太看得起&lt;/span&gt;我了，我什麼都不是。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;嘖。做我家的代理人有這麼享受嗎？讓你能爽到這麼說話。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;這個嘛，雖然不輕鬆，但是畢竟像我姪子上個月就成功……&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;真好呀，本小姐也希望自己什麼都不是，可以活得自由自在的，家裡都沒人管我。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;耍什麼特權。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;你說的對。你什麼都不是，跟剛才叫你大哥、往你尾巴底下蹭的一樣。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;他？他以為他是什麼人，有資格這樣說話？&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;你倒是去向他問出個答案給我呀。你又是什麼人？&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;既然妳覺得一樣的話，那就當我剛才都是白做白說吧，就讓他來接我的工作。妳把妳現在這句話帶回去給妳家長，我立刻就消失，看我的散沙同類還怎麼組織起來替妳們做事&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;那剛好，本小姐少不經事，不常離開宅邸，下人也盡是地弦人。趁現在剛出來見世面，印象還沒一次定型，得學著衡量地弦人與地縛的異同之處，換著增加不同接觸樣本的機會，這點你確實可以幫忙推一把。可別讓我錯以為家裡的下人比你們好用吶。&lt;/p&gt;
+&lt;p class=&quot;coda st&quot;&gt;停頓。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;才剛得到社會名的小孩就這副德行，果然姓格林斯柴爾德的都是腳不沾地的怪物。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;是啊，我是在黃昏降落到你家頭上的地弦，我是怪物，專掏人類的內臟還會逼你喝同類的血。所以你這個什麼都不是的傢伙，都招待過我進門吃飯了，就教教我怎麼穿上人類的衣服吧。我還期待你能堅持到我開始學走路的時候呢，前輩！&lt;/p&gt;
+&lt;p class=&quot;coda st&quot;&gt;停頓。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;一刻不夠，每次開會前妳提早兩個時辰來，代理人可不是只要管這棟社區而已。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;嘻，那就約好囉。&lt;/p&gt;
+&lt;p class=&quot;coda st&quot;&gt;腳步聲向下，振翅聲向上。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;感謝你同行的眼光吧，如果挑錯人麻煩就大了。&lt;/p&gt;
+&lt;p class=&quot;coda&quot;&gt;我去妳……&lt;/p&gt;
+&lt;p class=&quot;coda st&quot;&gt;振翅聲向上，陷沒進&lt;a data-passage=&quot;一&quot; id=&quot;a-night&quot;&gt;漆黑的夜空裡&lt;/a&gt;。&lt;/p&gt;</tw-passagedata><tw-passagedata pid="16" name="考察22" tags="card" position="675,300" size="100,100">&lt;p class=&quot;klabel&quot;&gt;我們已經能夠理解的考察22&lt;/p&gt;
+&lt;h2&gt;預計到達時間15分鐘&lt;/h2&gt;
+&lt;p&gt;以地球為標準對照來看，1地弦星自轉一周期的時間，也就是當地一日，約耗時1.25個地球日，也就是30小時。在地弦星經過全球化後，帝聯與各地通用的曆法與計時方式，普遍將1地弦星日分割成36個時辰鐘點。&lt;/p&gt;
+&lt;p&gt;由此可知，1地弦時辰≒0.833地球小時=5/6小時，約可直接理解為地球的50分鐘。&lt;/p&gt;
+&lt;p&gt;同時，地弦星也將1時辰分割為60個分鐘級單位，因此如果地弦星上過了「1分鐘」，那麼差不多經過相當於地球通常認知的50秒，惟地弦星各地與帝聯的數數基本採用十二進制，因此在數字標示上的轉換還須注意，例如問道一位地弦人一分鐘有多少秒時，她會毫不猶豫地回答50秒，這雖然剛好對上地弦星時制1分鐘等於地球時制50秒的總時長，但在她認知的意思是將地弦星一分鐘中的60等分、以十二進位呈現的結果（十進位的60換算到十二進位恰好是50）。&lt;/p&gt;
+&lt;p&gt;若以地球人的時間概念去理解，莫娜在無線電通話中表達的意思是：歸返的預計抵達時間（ETA，estimated time of arrival）約14分又10秒。這聽起來很抽象，但實際上若非工業化後人類為自己制定了所謂時間基準，那麼秒級乃至分鐘級的時間單位對絕大多數人類的時間感受來說，都是很抽象且難以普及於社會共通的精細單位。&lt;/p&gt;
+&lt;details id=&quot;f-doz&quot;&gt;&lt;summary&gt;註｜關於十二進制&lt;/summary&gt;
+&lt;p&gt;不同於地球普遍使用的十進制是0~9，9之後進位；十二進制是直到傳統理解上的9後，繼續數到10、11，然後才進位，這聽起來很反直覺，但實際上過去存在不少使用六進位或十二進位的民族與區域。古羅馬曾使用的uncia，既是長度單位也是貨幣單位，其在拉丁文中的含義即是1/12。而在推行十進制系統前，古代英國使用十二進制與二十進制混合的貨幣系統，其中一先令等於12便士。&lt;/p&gt;
+&lt;p&gt;直至現今，十二進制在度量衡中也經常會使用，例如英制單位、金衡制、亞洲基於拇指以外的四指指節而來的「一打」。古今許多文明對時間相關的計算也都是以12為周期，有些說法認為這可能起因於月亮在一年中繞行地球12次。更重要的是，地弦星普遍使用十二進制的生活，為民族數學（ethnomathematics）研究提供很好的樣本，也充分反映出即便有著與地球相似的工業化與商業化歷史，許多現當代最基本的、被認為是理所當然的東西，往往只是各個時間點契機所組成的耦合，而非出於理性與功能。&lt;/p&gt;
+&lt;p&gt;關於十二進制的標記表示（aka如何不只看懂，還能用十二進制書寫與溝通）：十二進制並非當今主流，但國際間已有許多理論與方法去研究、說明十二進制的特色與有利之處，並為十二進制的表示方法提供方案。雖然地弦星各地與帝聯確有自己0~11的個別記數符號與讀音，但為了方便地球讀者閱讀記憶，本作採用手寫體的X和E來分別表示10與11，即0~9、𝒳(U+1D4B3)、ℰ(U+2130)，這也是能夠在計算器上用最簡單的七段LED數碼管來顯示的方案之一。&lt;/p&gt;
+&lt;p&gt;本作接下來以十二進制表示的數字皆會前綴加上”*”，以與可能十進制的場合有所區隔。&lt;/p&gt;
+&lt;figure&gt;&lt;a class=&quot;pic&quot; href=&quot;img/k22.png&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;img/k22.png&quot; width=&quot;1302&quot; height=&quot;707&quot; alt=&quot;七段顯示器：9、𝒳、ℰ、0&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;p class=&quot;bib&quot;&gt;↑以七段顯示器呈現的9、𝒳(10)、ℰ(11)、0&lt;/p&gt;
+&lt;/details&gt;
+&lt;details id=&quot;f-wiki&quot;&gt;&lt;summary&gt;維基閱讀以快速進一步理解&lt;/summary&gt;
+&lt;p class=&quot;bib&quot;&gt;&lt;a href=&quot;https://zh.wikipedia.org/zh-tw/%E6%99%82%E9%96%93%E6%A8%99%E6%BA%96&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;標準時間&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Estimated_time_of_arrival&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ETA預計到達時間&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;&lt;a href=&quot;https://zh.wikipedia.org/zh-tw/%E5%8D%81%E4%BA%8C%E8%BF%9B%E5%88%B6&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;十二進制&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Seven-segment_display&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;七段顯示器&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;羅馬記數系統&lt;a href=&quot;https://en.wikipedia.org/wiki/Uncia_%28unit%29&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;uncia&lt;/a&gt;&lt;/p&gt;
+&lt;/details&gt;</tw-passagedata><tw-passagedata pid="17" name="考察23" tags="card" position="800,300" size="100,100">&lt;p class=&quot;klabel&quot;&gt;我們已經能夠理解的考察23&lt;/p&gt;
+&lt;h2&gt;附帶傷害（Collateral Damage）&amp;amp; Outside the wire&lt;/h2&gt;
 &lt;p&gt;當部隊出了前哨基地的鐵絲網外，一切只能靠自己，而敵人則可能在村鎮建物的任何一個轉角與窗後。歷經數日神經緊蹦與疲憊的士兵因為突然從轉角竄出的小孩而扣下板機，這種事在其他地方也發生過。因此為了節省，只要當翻譯從鎮民收集到情報，鎖定鎮上新出現的敵軍資源集結點，軍隊指揮就會命令砲擊那些建築，或是讓廉價的無人機帶著簡單加工過的爆裂物鑽進未封上的窗戶。她不能確定敵方是否在準備一場攻擊，不能確定被砲轟的建築物中一定藏有敵軍⸺其實也不真的需要確定⸺每一個可能保住隊員的選項都擁有難以拒絕的誘因，即便是透過犯下不能被原諒的錯誤。&lt;/p&gt;
-
-&lt;p&gt;附帶傷害，這詞無滾早就聽膩了⸺典型的現代文明才會刻意發明的委婉詞彙⸺某些在戰爭中產生的傷亡與損失不具有面孔，也不需要面孔。如此一來讓人更好理解與接受，也更好分類納為各種統計項目，方便後續處置。有些人會說將人命給抽象化、疏離化是種褻瀆，這種行為將人變成某種不具人性的品項。但事實上，也只有在那些單位人命投資價值高到一定程度的自由世界，這樣的詞彙才有可能發跡，因為人們會以為人命有合理且理所當然的價值，會對生命「權利」的牴觸感到不適，所以將其變得「委婉」、清淡，好減輕不慎在轉角遭遇時，自然引發的排斥感；在其他地方，沒有權力的生命抑或死亡都不會被看見，因此那裡的人類無須也無從捕捉一個名字去將它變得合宜得體。&lt;/p&gt;
-
-&lt;p class="branch"&gt;&lt;&lt;link "返回"&gt;&gt;&lt;&lt;script&gt;&gt;Engine.backward()&lt;&lt;/script&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/p&gt;</tw-passagedata></tw-storydata>
+&lt;p&gt;附帶傷害，這詞無滾早就聽膩了⸺典型的現代文明才會刻意發明的委婉詞彙⸺某些在戰爭中產生的傷亡與損失不具有面孔，也不需要面孔。如此一來讓人更好理解與接受，也更好分類納為各種統計項目，方便後續處置。有些人會說將人命給抽象化、疏離化是種褻瀆，這種行為將人變成某種不具人性的品項。但事實上，也只有在那些單位人命投資價值高到一定程度的自由世界，這樣的詞彙才有可能發跡，因為人們會以為人命有合理且理所當然的價值，會對生命「權利」的牴觸感到不適，所以將其變得「委婉」、清淡，好減輕不慎在轉角遭遇時，自然引發的排斥感；在其他地方，沒有權力的生命抑或死亡都不會被看見，因此那裡的人類無須也無從捕捉一個名字去將它變得合宜得體。&lt;/p&gt;</tw-passagedata><tw-passagedata pid="18" name="考察24" tags="card" position="925,300" size="100,100">&lt;p class=&quot;klabel&quot;&gt;我們已經能夠理解的考察24&lt;/p&gt;
+&lt;h2&gt;西施惠的運動錶&lt;/h2&gt;
+&lt;figure&gt;&lt;a class=&quot;pic&quot; href=&quot;img/k24.jpg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;img/k24.jpg&quot; width=&quot;1600&quot; height=&quot;873&quot; alt=&quot;一只燒熔過的軍綠色數位運動錶，收在抽屜裡的紙盒中&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;p&gt;該文物由西施惠 (Shizue，本名：埃莎貝勒•賴森-澤萊森•繫蘇恩帕提歐，Isabellä Reißen-Zerreißen Scissumpatior) 生前所配戴，其遺族：海爾漪雅士•馬斯-媞傅•璦玻圖馮維奇•帕提歐柴爾德 (Helieyas Mass-Tiff Aipotuvonvich Patiorschild) 捐贈提供，現收藏於帝聯非常規任務司令部 (DCRP-IOC) 歷史辦公室。&lt;/p&gt;
+&lt;p&gt;影像由海爾的法定配偶馬順瑛於地弦星璦坡圖41年（41th year of the Aipotu era）捐贈前所攝。&lt;/p&gt;
+&lt;p&gt;經過意識的修正&lt;/p&gt;</tw-passagedata><tw-passagedata pid="19" name="考察・紀年與雙日" tags="card" position="800,450" size="100,100">&lt;p class=&quot;klabel&quot;&gt;考察&lt;/p&gt;
+&lt;h2&gt;紀年與雙日&lt;/h2&gt;
+&lt;p&gt;用現任皇帝即位後來算的話，現在是璦坡圖14年，這代表已經過去四年了。無滾在心裡默算。地弦星繞著它亙古不變的雙日超過四個週期。四年裡，家鄉的廢墟上野草瘋長又枯萎，碎石縫裡的血跡早被雨水沖刷得不見蹤影，失去作用的地址與路標隨標示字樣風化了。直到他即將加入格林斯柴爾德的今晚，這位准將想起了所謂附帶傷害。&lt;/p&gt;
+&lt;div class=&quot;cal&quot;&gt;&lt;p class=&quot;calt&quot;&gt;地弦星的曆制，換算成地球&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;1地弦年（由12個地弦月組成）＝990地球日≒2.71地球年&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;1地弦月＝雙滿月同時升起的週期≒82.5地球日≒66地弦日＝5.5地弦週&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;1地弦週＝12地弦日&lt;/p&gt;
+&lt;p class=&quot;bib&quot;&gt;1地弦日＝36個時辰鐘點≒1.25地球日＝30小時&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="20" name="考察・羽獸食物鏈" tags="card" position="800,600" size="100,100">&lt;p class=&quot;klabel&quot;&gt;考察&lt;/p&gt;
+&lt;h2&gt;羽獸食物鏈&lt;/h2&gt;
+&lt;p&gt;無滾注意到天空中真的有什麼在盤旋，禿鷲卻沒出現在視野裡。聚集而來的是一種中型掠食性羽獸，牠們在食物鏈中占據自己一個獨到位置。牠們不著痕跡地劃過雲層，偶爾俯衝下來，攻擊逗留在婚宴上方的小型夜禽，那些夜禽本來是為了捕食飛蟲才聚集於此，而飛蟲則是被婚宴的燈光給成群吸引過來的。&lt;/p&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
 	if(document.documentElement.getAttribute("data-init")==="loading"){!function(window,document,jQuery,undefined){"use strict";function _classCallCheck(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}function _toConsumableArray(e){if(Array.isArray(e)){for(var t=0,r=Array(e.length);t<e.length;t++)r[t]=e[t];return r}return Array.from(e)}var _createClass=function(){function e(e,t){for(var r=0;r<t.length;r++){var n=t[r];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(e,n.key,n)}}return function(t,r,n){return r&&e(t.prototype,r),n&&e(t,n),t}}(),_slicedToArray=function(){function e(e,t){var r=[],n=!0,a=!1,i=undefined;try{for(var o,s=e[Symbol.iterator]();!(n=(o=s.next()).done)&&(r.push(o.value),!t||r.length!==t);n=!0);}catch(e){a=!0,i=e}finally{try{!n&&s.return&&s.return()}finally{if(a)throw i}}return r}return function(t,r){if(Array.isArray(t))return t;if(Symbol.iterator in Object(t))return e(t,r);throw new TypeError("Invalid attempt to destructure non-iterable instance")}}(),_typeof="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},errorPrologRegExp=/^(?:(?:uncaught\s+(?:exception:\s+)?)?\w*(?:error|exception|_err):\s+)+/i,Alert=function(){function e(e,t,r,n){var a="fatal"===e,i="Apologies! "+(a?"A fatal":"An")+" error has occurred.";i+=a?" Aborting.":" You may be able to continue, but some parts may not work properly.",null==t&&null==r||(i+="\n\nError",null!=t&&(i+=" ["+t+"]"),i+=null!=r?": "+r.replace(errorPrologRegExp,"")+".":": unknown error."),"object"===(void 0===n?"undefined":_typeof(n))&&n.stack&&(i+="\n\nStack Trace:\n"+n.stack),window.alert(i)}function t(t,r,n){e(null,t,r,n)}function r(t,r,n){e("fatal",t,r,n)}return function(e){window.onerror=function(n,a,i,o,s){"complete"===document.readyState?t(null,n,s):(r(null,n,s),window.onerror=e,"function"==typeof window.onerror&&window.onerror.apply(this,arguments))}}(window.onerror),Object.freeze(Object.defineProperties({},{error:{value:t},fatal:{value:r}}))}(),Patterns=function(){var e=function(){var e=new Map([[" ","\\u0020"],["\f","\\f"],["\n","\\n"],["\r","\\r"],["\t","\\t"],["\v","\\v"],[" ","\\u00a0"],[" ","\\u1680"],["᠎","\\u180e"],[" ","\\u2000"],[" ","\\u2001"],[" ","\\u2002"],[" ","\\u2003"],[" ","\\u2004"],[" ","\\u2005"],[" ","\\u2006"],[" ","\\u2007"],[" ","\\u2008"],[" ","\\u2009"],[" ","\\u200a"],["\u2028","\\u2028"],["\u2029","\\u2029"],[" ","\\u202f"],[" ","\\u205f"],["　","\\u3000"],["\ufeff","\\ufeff"]]),t=/^\s$/,r="";return e.forEach(function(e,n){t.test(n)||(r+=e)}),r?"[\\s"+r+"]":"\\s"}(),t="\\s"===e?"\\S":e.replace(/^\[/,"[^"),r="[0-9A-Z_a-z\\-\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u00ff\\u0150\\u0170\\u0151\\u0171]",n=r.replace("\\-",""),a=function(){return"("+r+"+)\\(([^\\)\\|\\n]+)\\):|("+r+"+):([^;\\|\\n]+);|((?:\\."+r+"+)+);|((?:#"+r+"+)+);"}();return Object.freeze({space:e,spaceNoTerminator:"[\\u0020\\f\\t\\v\\u00a0\\u1680\\u180e\\u2000-\\u200a\\u202f\\u205f\\u3000\\ufeff]",lineTerminator:"[\\n\\r\\u2028\\u2029]",notSpace:t,anyChar:"(?:.|[\\n\\r\\u2028\\u2029])",anyLetter:r,anyLetterStrict:n,identifierFirstChar:"[$A-Z_a-z]",identifierNextChar:"[$0-9A-Z_a-z]",identifier:"[$A-Z_a-z][$0-9A-Z_a-z]*",variableSigil:"[$_]",variable:"[$_][$A-Z_a-z][$0-9A-Z_a-z]*",macroName:"[A-Za-z][\\w-]*|[=-]",templateName:"[A-Za-z][\\w-]*",cssImage:"\\[[<>]?[Ii][Mm][Gg]\\[(?:\\s|\\S)*?\\]\\]+",inlineCss:a,url:"(?:file|https?|mailto|ftp|javascript|irc|news|data):[^\\s'\"]+"})}();!function(){!function(e){if(e&&e.prototype&&null==e.prototype.firstElementChild){var t=Node.ELEMENT_NODE;Object.defineProperty(e.prototype,"firstElementChild",{get:function(){for(var e=this.childNodes,r=0;r<e.length;++r){var n=e[r];if(n.nodeType===t)return n}return null}})}}(window.Node||window.Element)}(),function(){function e(e,t){var r=Number.parseInt(e,10)||0;if(r<1)return"";var n=void 0===t?"":String(t);for(""===n&&(n=" ");n.length<r;){var a=n.length,i=r-a;n+=a>i?n.slice(0,i):n}return n.length>r&&(n=n.slice(0,r)),n}var t=function(){function e(e,n){var a=String(e);if(!a)return a;switch(n){case"start":return t.test(a)?a.replace(t,""):a;case"end":return r.test(a)?a.replace(r,""):a;default:throw new Error('_trimString called with incorrect where parameter value: "'+n+'"')}}var t=new RegExp("^"+Patterns.space+Patterns.space+"*"),r=new RegExp(""+Patterns.space+Patterns.space+"*$");return e}();Array.prototype.flat||Object.defineProperty(Array.prototype,"flat",{configurable:!0,writable:!0,value:function(){function e(){if(null==this)throw new TypeError("Array.prototype.flat called on null or undefined");var t=0===arguments.length?1:Number(arguments[0])||0;return t<1?Array.prototype.slice.call(this):Array.prototype.reduce.call(this,function(r,n){return n instanceof Array?r.push.apply(r,_toConsumableArray(e.call(n,t-1))):r.push(n),r},[])}return e}()}),Array.prototype.flatMap||Object.defineProperty(Array.prototype,"flatMap",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.flatMap called on null or undefined");return Array.prototype.map.apply(this,arguments).flat()}}),Array.prototype.includes||Object.defineProperty(Array.prototype,"includes",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.includes called on null or undefined");if(0===arguments.length)return!1;var e=this.length>>>0;if(0===e)return!1;var t=arguments[0],r=Number(arguments[1])||0;for(r<0&&(r=Math.max(0,e+r));r<e;++r){var n=this[r];if(n===t||n!==n&&t!==t)return!0}return!1}}),Object.entries||Object.defineProperty(Object,"entries",{configurable:!0,writable:!0,value:function(e){if("object"!==(void 0===e?"undefined":_typeof(e))||null===e)throw new TypeError("Object.entries object parameter must be an object");return Object.keys(e).map(function(t){return[t,e[t]]})}}),Object.fromEntries||Object.defineProperty(Object,"fromEntries",{configurable:!0,writable:!0,value:function(e){return Array.from(e).reduce(function(e,t){if(Object(t)!==t)throw new TypeError("Object.fromEntries iterable parameter must yield objects");return t[0]in e?Object.defineProperty(e,t[0],{configurable:!0,enumerable:!0,writable:!0,value:t[1]}):e[t[0]]=t[1],e},{})}}),Object.getOwnPropertyDescriptors||Object.defineProperty(Object,"getOwnPropertyDescriptors",{configurable:!0,writable:!0,value:function(e){if(null==e)throw new TypeError("Object.getOwnPropertyDescriptors object parameter is null or undefined");var t=Object(e);return Reflect.ownKeys(t).reduce(function(e,r){var n=Object.getOwnPropertyDescriptor(t,r);return void 0!==n&&(r in e?Object.defineProperty(e,r,{configurable:!0,enumerable:!0,writable:!0,value:n}):e[r]=n),e},{})}}),Object.values||Object.defineProperty(Object,"values",{configurable:!0,writable:!0,value:function(e){if("object"!==(void 0===e?"undefined":_typeof(e))||null===e)throw new TypeError("Object.values object parameter must be an object");return Object.keys(e).map(function(t){return e[t]})}}),String.prototype.padStart||Object.defineProperty(String.prototype,"padStart",{configurable:!0,writable:!0,value:function(t,r){if(null==this)throw new TypeError("String.prototype.padStart called on null or undefined");var n=String(this),a=n.length,i=Number.parseInt(t,10);return i<=a?n:e(i-a,r)+n}}),String.prototype.padEnd||Object.defineProperty(String.prototype,"padEnd",{configurable:!0,writable:!0,value:function(t,r){if(null==this)throw new TypeError("String.prototype.padEnd called on null or undefined");var n=String(this),a=n.length,i=Number.parseInt(t,10);return i<=a?n:n+e(i-a,r)}}),String.prototype.trimStart||Object.defineProperty(String.prototype,"trimStart",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.trimStart called on null or undefined");return t(this,"start")}}),String.prototype.trimLeft||Object.defineProperty(String.prototype,"trimLeft",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.trimLeft called on null or undefined");return t(this,"start")}}),String.prototype.trimEnd||Object.defineProperty(String.prototype,"trimEnd",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.trimEnd called on null or undefined");return t(this,"end")}}),String.prototype.trimRight||Object.defineProperty(String.prototype,"trimRight",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.trimRight called on null or undefined");return t(this,"end")}})}(),function(){function _random(){var e=void 0,t=void 0;switch(arguments.length){case 0:throw new Error("_random called with insufficient parameters");case 1:e=0,t=arguments[0];break;default:e=arguments[0],t=arguments[1]}if(e>t){var r=[t,e];e=r[0],t=r[1]}return Math.floor(_nativeMathRandom()*(t-e+1))+e}function _randomIndex(e,t){var r=void 0,n=void 0;switch(t.length){case 1:r=0,n=e-1;break;case 2:r=0,n=Math.trunc(t[1]);break;default:r=Math.trunc(t[1]),n=Math.trunc(t[2])}return Number.isNaN(r)?r=0:!Number.isFinite(r)||r>=e?r=e-1:r<0&&(r=e+r)<0&&(r=0),Number.isNaN(n)?n=0:!Number.isFinite(n)||n>=e?n=e-1:n<0&&(n=e+n)<0&&(n=e-1),_random(r,n)}function _getCodePointStartAndEnd(e,t){var r=e.charCodeAt(t);if(Number.isNaN(r))return{char:"",start:-1,end:-1};if(r<55296||r>57343)return{char:e.charAt(t),start:t,end:t};if(r>=55296&&r<=56319){var n=t+1;if(n>=e.length)throw new Error("high surrogate without trailing low surrogate");var a=e.charCodeAt(n);if(a<56320||a>57343)throw new Error("high surrogate without trailing low surrogate");return{char:e.charAt(t)+e.charAt(n),start:t,end:n}}if(0===t)throw new Error("low surrogate without leading high surrogate");var i=t-1,o=e.charCodeAt(i);if(o<55296||o>56319)throw new Error("low surrogate without leading high surrogate");return{char:e.charAt(i)+e.charAt(t),start:i,end:t}}var _nativeMathRandom=Math.random;Object.defineProperty(Array,"random",{configurable:!0,writable:!0,value:function(e){if("object"!==(void 0===e?"undefined":_typeof(e))||null===e||!Object.prototype.hasOwnProperty.call(e,"length"))throw new TypeError("Array.random array parameter must be an array or array-lke object");var t=e.length>>>0;if(0!==t){return e[0===arguments.length?_random(0,t-1):_randomIndex(t,Array.prototype.slice.call(arguments,1))]}}}),Object.defineProperty(Array.prototype,"concatUnique",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.concatUnique called on null or undefined");var e=Array.from(this);if(0===arguments.length)return e;var t=Array.prototype.reduce.call(arguments,function(e,t){return e.concat(t)},[]),r=t.length;if(0===r)return e;for(var n=Array.prototype.indexOf,a=Array.prototype.push,i=0;i<r;++i){var o=t[i];-1===n.call(e,o)&&a.call(e,o)}return e}}),Object.defineProperty(Array.prototype,"count",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.count called on null or undefined");for(var e=Array.prototype.indexOf,t=arguments[0],r=Number(arguments[1])||0,n=0;-1!==(r=e.call(this,t,r));)++n,++r;return n}}),Object.defineProperty(Array.prototype,"delete",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.delete called on null or undefined");if(0===arguments.length)return[];var e=this.length>>>0;if(0===e)return[];for(var t=Array.prototype.concat.apply([],arguments),r=t.length,n=[],a=0;a<e;++a)for(var i=this[a],o=0;o<r;++o){var s=t[o];if(i===s||i!==i&&s!==s){n.push(a);break}}for(var u=[],l=0,c=n.length;l<c;++l)u[l]=this[n[l]];for(var d=Array.prototype.splice,f=n.length-1;f>=0;--f)d.call(this,n[f],1);return u}}),Object.defineProperty(Array.prototype,"deleteAt",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.deleteAt called on null or undefined");if(0===arguments.length)return[];var e=this.length>>>0;if(0===e)return[];for(var t=Array.prototype.splice,r=[].concat(_toConsumableArray(new Set(Array.prototype.concat.apply([],arguments).map(function(t){return t<0?Math.max(0,e+t):t})).values())),n=[].concat(_toConsumableArray(r)).sort(function(e,t){return t-e}),a=[],i=0,o=r.length;i<o;++i)a[i]=this[r[i]];for(var s=0,u=n.length;s<u;++s)t.call(this,n[s],1);return a}}),Object.defineProperty(Array.prototype,"deleteWith",{configurable:!0,writable:!0,value:function(e,t){if(null==this)throw new TypeError("Array.prototype.deleteWith called on null or undefined");if("function"!=typeof e)throw new Error("Array.prototype.deleteWith predicate parameter must be a function");var r=this.length>>>0;if(0===r)return[];for(var n=Array.prototype.splice,a=[],i=[],o=0;o<r;++o)e.call(t,this[o],o,this)&&(i.push(this[o]),a.push(o));for(var s=a.length-1;s>=0;--s)n.call(this,a[s],1);return i}}),Object.defineProperty(Array.prototype,"first",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.first called on null or undefined");if(0!=this.length>>>0)return this[0]}}),Object.defineProperty(Array.prototype,"includesAll",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.includesAll called on null or undefined");if(1===arguments.length)return Array.isArray(arguments[0])?Array.prototype.includesAll.apply(this,arguments[0]):Array.prototype.includes.apply(this,arguments);for(var e=0,t=arguments.length;e<t;++e)if(!Array.prototype.some.call(this,function(e){return e===this.val||e!==e&&this.val!==this.val},{val:arguments[e]}))return!1;return!0}}),Object.defineProperty(Array.prototype,"includesAny",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.includesAny called on null or undefined");if(1===arguments.length)return Array.isArray(arguments[0])?Array.prototype.includesAny.apply(this,arguments[0]):Array.prototype.includes.apply(this,arguments);for(var e=0,t=arguments.length;e<t;++e)if(Array.prototype.some.call(this,function(e){return e===this.val||e!==e&&this.val!==this.val},{val:arguments[e]}))return!0;return!1}}),Object.defineProperty(Array.prototype,"last",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.last called on null or undefined");var e=this.length>>>0;if(0!==e)return this[e-1]}}),Object.defineProperty(Array.prototype,"pluck",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.pluck called on null or undefined");var e=this.length>>>0;if(0!==e){var t=0===arguments.length?_random(0,e-1):_randomIndex(e,[].concat(Array.prototype.slice.call(arguments)));return Array.prototype.splice.call(this,t,1)[0]}}}),Object.defineProperty(Array.prototype,"pluckMany",{configurable:!0,writable:!0,value:function(e){if(null==this)throw new TypeError("Array.prototype.pluckMany called on null or undefined");var t=this.length>>>0;if(0===t)return[];var r=Math.trunc(e);if(!Number.isInteger(r))throw new Error("Array.prototype.pluckMany want parameter must be an integer");if(r<1)return[];r>t&&(r=t);var n=Array.prototype.splice,a=[],i=t-1;do{a.push(n.call(this,_random(0,i--),1)[0])}while(a.length<r);return a}}),Object.defineProperty(Array.prototype,"pushUnique",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.pushUnique called on null or undefined");var e=arguments.length;if(0===e)return this.length>>>0;for(var t=Array.prototype.indexOf,r=Array.prototype.push,n=0;n<e;++n){var a=arguments[n];-1===t.call(this,a)&&r.call(this,a)}return this.length>>>0}}),Object.defineProperty(Array.prototype,"random",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.random called on null or undefined");var e=this.length>>>0;if(0!==e){return this[0===arguments.length?_random(0,e-1):_randomIndex(e,[].concat(Array.prototype.slice.call(arguments)))]}}}),Object.defineProperty(Array.prototype,"randomMany",{configurable:!0,writable:!0,value:function(e){if(null==this)throw new TypeError("Array.prototype.randomMany called on null or undefined");var t=this.length>>>0;if(0===t)return[];var r=Math.trunc(e);if(!Number.isInteger(r))throw new Error("Array.prototype.randomMany want parameter must be an integer");if(r<1)return[];r>t&&(r=t);var n=new Map,a=[],i=t-1;do{var o=void 0;do{o=_random(0,i)}while(n.has(o));n.set(o,!0),a.push(this[o])}while(a.length<r);return a}}),Object.defineProperty(Array.prototype,"shuffle",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.shuffle called on null or undefined");var e=this.length>>>0;if(0===e)return this;for(var t=e-1;t>0;--t){var r=Math.floor(_nativeMathRandom()*(t+1));if(t!==r){var n=this[t];this[t]=this[r],this[r]=n}}return this}}),Object.defineProperty(Array.prototype,"unshiftUnique",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.unshiftUnique called on null or undefined");var e=arguments.length;if(0===e)return this.length>>>0;for(var t=Array.prototype.indexOf,r=Array.prototype.unshift,n=0;n<e;++n){var a=arguments[n];-1===t.call(this,a)&&r.call(this,a)}return this.length>>>0}}),Object.defineProperty(Function.prototype,"partial",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Function.prototype.partial called on null or undefined");var e=Array.prototype.slice,t=this,r=e.call(arguments,0);return function(){for(var n=[],a=0,i=0;i<r.length;++i)n.push(r[i]===undefined?arguments[a++]:r[i]);return t.apply(this,n.concat(e.call(arguments,a)))}}}),Object.defineProperty(Math,"clamp",{configurable:!0,writable:!0,value:function(e,t,r){var n=Number(e);return Number.isNaN(n)?NaN:n.clamp(t,r)}}),Object.defineProperty(Math,"easeInOut",{configurable:!0,writable:!0,value:function(e){return 1-(Math.cos(Number(e)*Math.PI)+1)/2}}),Object.defineProperty(Number.prototype,"clamp",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Number.prototype.clamp called on null or undefined");if(2!==arguments.length)throw new Error("Number.prototype.clamp called with an incorrect number of parameters");var e=Number(arguments[0]),t=Number(arguments[1]);if(e>t){var r=[t,e];e=r[0],t=r[1]}return Math.min(Math.max(this,e),t)}}),RegExp.escape||function(){var e=/[\\^$*+?.()|[\]{}]/g,t=new RegExp(e.source);Object.defineProperty(RegExp,"escape",{configurable:!0,writable:!0,value:function(r){var n=String(r);return n&&t.test(n)?n.replace(e,"\\$&"):n}})}(),function(){var e=/{(\d+)(?:,([+-]?\d+))?}/g,t=new RegExp(e.source);Object.defineProperty(String,"format",{configurable:!0,writable:!0,value:function(r){function n(e,t,r){if(!t)return e;var n=Math.abs(t)-e.length;if(n<1)return e;var a=String(r).repeat(n);return t<0?e+a:a+e}if(arguments.length<2)return 0===arguments.length?"":r;var a=2===arguments.length&&Array.isArray(arguments[1])?[].concat(_toConsumableArray(arguments[1])):Array.prototype.slice.call(arguments,1);return 0===a.length?r:t.test(r)?(e.lastIndex=0,r.replace(e,function(e,t,r){var i=a[t];if(null==i)return"";for(;"function"==typeof i;)i=i();switch(void 0===i?"undefined":_typeof(i)){case"string":break;case"object":i=JSON.stringify(i);break;default:i=String(i)}return n(i,r?Number.parseInt(r,10):0," ")})):r}})}(),Object.defineProperty(String.prototype,"contains",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.contains called on null or undefined");return-1!==String.prototype.indexOf.apply(this,arguments)}}),Object.defineProperty(String.prototype,"count",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.count called on null or undefined");var e=String(arguments[0]||"");if(""===e)return 0;for(var t=String.prototype.indexOf,r=e.length,n=Number(arguments[1])||0,a=0;-1!==(n=t.call(this,e,n));)++a,n+=r;return a}}),Object.defineProperty(String.prototype,"first",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.first called on null or undefined");return _getCodePointStartAndEnd(String(this),0).char}}),Object.defineProperty(String.prototype,"last",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.last called on null or undefined");var e=String(this);return _getCodePointStartAndEnd(e,e.length-1).char}}),Object.defineProperty(String.prototype,"splice",{configurable:!0,writable:!0,value:function(e,t,r){if(null==this)throw new TypeError("String.prototype.splice called on null or undefined");var n=this.length>>>0;if(0===n)return"";var a=Number(e);Number.isSafeInteger(a)?a<0&&(a+=n)<0&&(a=0):a=0,a>n&&(a=n);var i=Number(t);(!Number.isSafeInteger(i)||i<0)&&(i=0);var o=this.slice(0,a);return void 0!==r&&(o+=r),a+i<n&&(o+=this.slice(a+i)),o}}),Object.defineProperty(String.prototype,"splitOrEmpty",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.splitOrEmpty called on null or undefined");return""===String(this)?[]:String.prototype.split.apply(this,arguments)}}),Object.defineProperty(String.prototype,"toLocaleUpperFirst",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.toLocaleUpperFirst called on null or undefined");var e=String(this),t=_getCodePointStartAndEnd(e,0),r=t.char,n=t.end;return-1===n?"":r.toLocaleUpperCase()+e.slice(n+1)}}),Object.defineProperty(String.prototype,"toUpperFirst",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.toUpperFirst called on null or undefined");var e=String(this),t=_getCodePointStartAndEnd(e,0),r=t.char,n=t.end;return-1===n?"":r.toUpperCase()+e.slice(n+1)}}),Object.defineProperty(Date.prototype,"toJSON",{configurable:!0,writable:!0,value:function(){return["(revive:date)",this.toISOString()]}}),Object.defineProperty(Function.prototype,"toJSON",{configurable:!0,writable:!0,value:function(){return["(revive:eval)","("+this.toString()+")"]}}),Object.defineProperty(Map.prototype,"toJSON",{configurable:!0,writable:!0,value:function(){return["(revive:map)",[].concat(_toConsumableArray(this))]}}),Object.defineProperty(RegExp.prototype,"toJSON",{configurable:!0,writable:!0,value:function(){return["(revive:eval)",this.toString()]}}),Object.defineProperty(Set.prototype,"toJSON",{configurable:!0,writable:!0,value:function(){return["(revive:set)",[].concat(_toConsumableArray(this))]}}),Object.defineProperty(JSON,"reviveWrapper",{configurable:!0,writable:!0,value:function(e,t){if("string"!=typeof e)throw new TypeError("JSON.reviveWrapper code parameter must be a string");return["(revive:eval)",[e,t]]}}),Object.defineProperty(JSON,"_real_parse",{value:JSON.parse}),Object.defineProperty(JSON,"parse",{configurable:!0,writable:!0,value:function value(text,reviver){return JSON._real_parse(text,function(key,val){var value=val;if(Array.isArray(value)&&2===value.length)switch(value[0]){case"(revive:set)":value=new Set(value[1]);break;case"(revive:map)":value=new Map(value[1]);break;case"(revive:date)":value=new Date(value[1]);break;case"(revive:eval)":try{if(Array.isArray(value[1])){var $ReviveData$=value[1][1];value=eval(value[1][0])}else value=eval(value[1])}catch(e){}}else if("string"==typeof value&&"@@revive@@"===value.slice(0,10))try{value=eval(value.slice(10))}catch(e){}if("function"==typeof reviver)try{value=reviver(key,value)}catch(e){}return value})}}),Object.defineProperty(Array.prototype,"contains",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.contains called on null or undefined");return Array.prototype.includes.apply(this,arguments)}}),Object.defineProperty(Array.prototype,"containsAll",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.containsAll called on null or undefined");return Array.prototype.includesAll.apply(this,arguments)}}),Object.defineProperty(Array.prototype,"containsAny",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.containsAny called on null or undefined");return Array.prototype.includesAny.apply(this,arguments)}}),Object.defineProperty(Array.prototype,"flatten",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("Array.prototype.flatten called on null or undefined");return Array.prototype.flat.call(this,1/0)}}),Object.defineProperty(String.prototype,"readBracketedList",{configurable:!0,writable:!0,value:function(){if(null==this)throw new TypeError("String.prototype.readBracketedList called on null or undefined");for(var e=new RegExp("(?:\\[\\[((?:\\s|\\S)*?)\\]\\])|([^\"'\\s]\\S*)","gm"),t=[],r=void 0;null!==(r=e.exec(this));)r[1]?t.push(r[1]):r[2]&&t.push(r[2]);return t}})}();var Browser=function(){var e=navigator.userAgent.toLowerCase(),t=e.includes("windows phone"),r=Object.freeze({Android:!t&&e.includes("android"),BlackBerry:/blackberry|bb10/.test(e),iOS:!t&&/ip(?:hone|ad|od)/.test(e),Opera:!t&&("object"===_typeof(window.operamini)||e.includes("opera mini")),Windows:t||/iemobile|wpdesktop/.test(e),any:function(){return r.Android||r.BlackBerry||r.iOS||r.Opera||r.Windows}}),n=!r.Windows&&!/khtml|trident|edge/.test(e)&&e.includes("gecko"),a=!e.includes("opera")&&/msie|trident/.test(e),i=a?function(){var t=/(?:msie\s+|rv:)(\d+\.\d)/.exec(e);return t?Number(t[1]):0}():null,o=e.includes("opera")||e.includes(" opr/"),s=o?function(){var t=new RegExp((/khtml|chrome/.test(e)?"opr":"version")+"\\/(\\d+\\.\\d+)"),r=t.exec(e);return r?Number(r[1]):0}():null,u=e.includes("vivaldi");return Object.freeze({userAgent:e,isMobile:r,isGecko:n,isIE:a,ieVersion:i,isOpera:o,operaVersion:s,isVivaldi:u})}(),Has=function(){var e=function(){try{return"function"==typeof document.createElement("audio").canPlayType}catch(e){}return!1}(),t=e&&function(){try{var e=document.createElement("audio").play();return e.catch(function(){}),e instanceof Promise}catch(e){}return!1}(),r=function(){try{return"Blob"in window&&"File"in window&&"FileList"in window&&"FileReader"in window&&!Browser.isMobile.any()&&(!Browser.isOpera||Browser.operaVersion>=15)}catch(e){}return!1}(),n=function(){try{return"geolocation"in navigator&&"function"==typeof navigator.geolocation.getCurrentPosition&&"function"==typeof navigator.geolocation.watchPosition}catch(e){}return!1}(),a=function(){try{return"MutationObserver"in window&&"function"==typeof window.MutationObserver}catch(e){}return!1}(),i=function(){try{return"performance"in window&&"function"==typeof window.performance.now}catch(e){}return!1}(),o=function(){try{return"ontouchstart"in window||!!window.DocumentTouch&&document instanceof window.DocumentTouch||!!navigator.maxTouchPoints||!!navigator.msMaxTouchPoints}catch(e){}return!1}(),s=function(){try{for(var e=new Map([["transition","transitionend"],["MSTransition","msTransitionEnd"],["WebkitTransition","webkitTransitionEnd"],["MozTransition","transitionend"]]),t=[].concat(_toConsumableArray(e.keys())),r=document.createElement("div"),n=0;n<t.length;++n)if(r.style[t[n]]!==undefined)return e.get(t[n])}catch(e){}return!1}();return Object.freeze({audio:e,audioPromise:t,fileAPI:r,geolocation:n,mutationObserver:a,performance:i,touch:o,transitionEndEvent:s})}(),Visibility=function(){function e(){return Boolean(r&&document[r.hiddenProperty])}function t(){return r&&document[r.stateProperty]||"visible"}var r=function(){try{return Object.freeze([{hiddenProperty:"hidden",stateProperty:"visibilityState",changeEvent:"visibilitychange"},{hiddenProperty:"webkitHidden",stateProperty:"webkitVisibilityState",changeEvent:"webkitvisibilitychange"},{hiddenProperty:"mozHidden",stateProperty:"mozVisibilityState",changeEvent:"mozvisibilitychange"},{hiddenProperty:"msHidden",stateProperty:"msVisibilityState",changeEvent:"msvisibilitychange"}].find(function(e){return e.hiddenProperty in document}))}catch(e){}return null}();return Object.freeze(Object.defineProperties({},{isHidden:{value:e},state:{value:t},hiddenProperty:{value:r.hiddenProperty},stateProperty:{value:r.stateProperty},changeEvent:{value:r.changeEvent}}))}(),_ref3=function(){function e(t){if("object"!==(void 0===t?"undefined":_typeof(t))||null===t)return t;if(t instanceof String)return String(t);if(t instanceof Number)return Number(t);if(t instanceof Boolean)return Boolean(t);if("function"==typeof t.clone)return t.clone(!0);if(t.nodeType&&"function"==typeof t.cloneNode)return t.cloneNode(!0);var r=void 0;return t instanceof Array?r=new Array(t.length):t instanceof Date?r=new Date(t.getTime()):t instanceof Map?(r=new Map,t.forEach(function(t,n){return r.set(n,e(t))})):t instanceof RegExp?r=new RegExp(t):t instanceof Set?(r=new Set,t.forEach(function(t){return r.add(e(t))})):r=Object.create(Object.getPrototypeOf(t)),Object.keys(t).forEach(function(n){return r[n]=e(t[n])}),r}function t(e){for(var t=document.createDocumentFragment(),r=document.createElement("p"),n=void 0;null!==(n=e.firstChild);){if(n.nodeType===Node.ELEMENT_NODE){switch(n.nodeName.toUpperCase()){case"BR":if(null!==n.nextSibling&&n.nextSibling.nodeType===Node.ELEMENT_NODE&&"BR"===n.nextSibling.nodeName.toUpperCase()){e.removeChild(n.nextSibling),e.removeChild(n),t.appendChild(r),r=document.createElement("p");continue}if(!r.hasChildNodes()){e.removeChild(n);continue}break;case"ADDRESS":case"ARTICLE":case"ASIDE":case"BLOCKQUOTE":case"CENTER":case"DIV":case"DL":case"FIGURE":case"FOOTER":case"FORM":case"H1":case"H2":case"H3":case"H4":case"H5":case"H6":case"HEADER":case"HR":case"MAIN":case"NAV":case"OL":case"P":case"PRE":case"SECTION":case"TABLE":case"UL":r.hasChildNodes()&&(t.appendChild(r),r=document.createElement("p")),t.appendChild(n);continue}}r.appendChild(n)}r.hasChildNodes()&&t.appendChild(r),e.appendChild(t)}function r(){try{return document.activeElement||null}catch(e){return null}}function n(e,t,r){var n="object"===(void 0===e?"undefined":_typeof(e))?e:document.getElementById(e);if(null==n)return null;var a=Array.isArray(t)?t:[t];jQuery(n).empty();for(var i=0,o=a.length;i<o;++i)if(Story.has(a[i]))return new Wikifier(n,Story.get(a[i]).processText().trim()),n;if(null!=r){var s=String(r).trim();""!==s&&new Wikifier(n,s)}return n}function a(e,t,r){var n=jQuery(document.createElement("div")),a=jQuery(document.createElement("button")),i=jQuery(document.createElement("pre")),o=L10n.get("errorTitle")+": "+(t||"unknown error");return a.addClass("error-toggle").ariaClick({label:L10n.get("errorToggle")},function(){a.hasClass("enabled")?(a.removeClass("enabled"),i.attr({"aria-hidden":!0,hidden:"hidden"})):(a.addClass("enabled"),i.removeAttr("aria-hidden hidden"))}).appendTo(n),jQuery(document.createElement("span")).addClass("error").text(o).appendTo(n),jQuery(document.createElement("code")).text(r).appendTo(i),i.addClass("error-source").attr({"aria-hidden":!0,hidden:"hidden"}).appendTo(n),n.addClass("error-view").appendTo(e),console.warn(o+"\n\t"+r.replace(/\n/g,"\n\t")),!1}function i(e,t){var r=i;switch(void 0===e?"undefined":_typeof(e)){case"number":if(Number.isNaN(e))return t;break;case"object":if(null===e)return t;if(Array.isArray(e))return e.map(function(e){return r(e,t)}).join(", ");if(e instanceof Set)return[].concat(_toConsumableArray(e)).map(function(e){return r(e,t)}).join(", ");if(e instanceof Map){return"{ "+[].concat(_toConsumableArray(e)).map(function(e){var n=_slicedToArray(e,2),a=n[0],i=n[1];return r(a,t)+" → "+r(i,t)}).join(", ")+" }"}return e instanceof Date?e.toLocaleString():"function"==typeof e.toString?e.toString():Object.prototype.toString.call(e);case"function":case"undefined":return t}return String(e)}return Object.freeze(Object.defineProperties({},{clone:{value:e},convertBreaks:{value:t},safeActiveElement:{value:r},setPageElement:{value:n},throwError:{value:a},toStringOrDefault:{value:i}}))
